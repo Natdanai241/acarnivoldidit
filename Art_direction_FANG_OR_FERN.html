@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เขี้ยวหรือใบ · FANG OR FERN — A Papercraft Truth Tribunal</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0}
+:root{
+  --paper:#fffaf0;--paper2:#f6eddb;--paper3:#eadcbd;
+  --kraft:#d6b685;--kraftD:#a9844f;
+  --ink:#22304b;--ink2:#56637e;--ink3:#8b93a6;
+  --fang:#e2553d;--fangD:#a8371f;--fangL:#fde1d7;
+  --fern:#2e8a62;--fernD:#1c5f43;--fernL:#d6efe1;
+  --sun:#f2b33d;--sunD:#bf8312;--sunL:#fdefc9;
+  --plum:#6a54a3;--plumD:#45357a;--plumL:#e7e1f6;
+  --fs:clamp(12px,1vh + .5vw,16px);
+  --font:"Nunito","Varela Round","Avenir Next Rounded","Arial Rounded MT Bold","Trebuchet MS","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;
+  --serif:Georgia,"Noto Serif Thai","Times New Roman",serif;
+  --lift:inset 0 1px 0 rgba(255,255,255,.95),0 2px 0 #e2d3b1,0 3px 0 #d3bf96,0 14px 24px -12px rgba(70,45,10,.5);
+  --soft:0 2px 0 #e4d6b6,0 10px 18px -10px rgba(70,45,10,.45);
+}
+body{font-family:var(--font);color:var(--ink);background:#bfe2e6;overflow:hidden;font-size:var(--fs);line-height:1.35}
+[hidden]{display:none!important}
+button,input,textarea{font-family:inherit;font-size:1em;color:inherit}
+button{cursor:pointer}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:rgba(169,132,79,.4);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- ERROR PANEL ---------- */
+#errorPanel{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a1414;border-top:4px solid #ff5c4d;color:#ffe1dc;
+  padding:10px 14px;font:12.5px/1.4 system-ui,sans-serif;max-height:44vh;overflow:auto;box-shadow:0 -12px 30px rgba(0,0,0,.5)}
+#errorPanel b{color:#fff}
+#errorPanel pre{white-space:pre-wrap;margin:6px 0 0;font:11px/1.35 ui-monospace,monospace;opacity:.9}
+#errClose{position:absolute;top:6px;right:8px;background:rgba(0,0,0,.3);border:1px solid #ff9a8e;border-radius:8px;color:#fff;padding:2px 9px}
+
+/* ---------- PAPER SCENE ---------- */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#scene svg.land{position:absolute;inset:0;width:100%;height:100%}
+.cloud{position:absolute;width:150px;height:42px;background:#fffdf7;border-radius:40px;
+  box-shadow:0 5px 0 rgba(169,132,79,.12),0 14px 18px -12px rgba(60,40,10,.45);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fffdf7;border-radius:50%}
+.cloud::before{width:62px;height:62px;left:24px;top:-30px}
+.cloud::after{width:46px;height:46px;left:76px;top:-20px}
+.cloud.c1{top:9%;animation-duration:95s;animation-delay:-20s}
+.cloud.c2{top:20%;transform:scale(.7);animation-duration:120s;animation-delay:-70s;opacity:.9}
+.cloud.c3{top:5%;transform:scale(.55);animation-duration:140s;animation-delay:-110s;opacity:.85}
+@keyframes drift{from{left:-220px}to{left:110%}}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:multiply}
+#vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(80,50,15,.22) 100%)}
+
+/* ---------- LAYOUT ---------- */
+#app{position:relative;z-index:2;height:100dvh;width:100%}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:max(8px,env(safe-area-inset-top)) clamp(8px,1.6vw,20px) max(8px,env(safe-area-inset-bottom))}
+.screen.active{display:flex;animation:pageIn .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) rotate(-.4deg)}to{opacity:1;transform:none}}
+#screen-menu,#screen-campaign,#screen-lobby,#screen-result{overflow:auto}
+#screen-game{overflow:hidden;gap:clamp(4px,.8vh,8px)}
+
+/* ---------- MATERIALS ---------- */
+.paper{position:relative;background:linear-gradient(180deg,#fffdf6,#f7eedc);border-radius:18px;box-shadow:var(--lift);border:1px solid rgba(169,132,79,.2)}
+.btn{--b1:#fffdf7;--b2:#f3e8d1;--bd:#d6c39b;--tx:var(--ink);position:relative;border:0;border-radius:14px;padding:.66em 1.05em;font-weight:900;
+  letter-spacing:.2px;color:var(--tx);background:linear-gradient(180deg,var(--b1),var(--b2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 0 var(--bd),0 10px 16px -8px rgba(60,40,10,.5);
+  transition:transform .12s,box-shadow .12s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 var(--bd),0 4px 8px -6px rgba(60,40,10,.5)}
+.btn:focus-visible,.iconBtn:focus-visible,.vb:focus-visible,.tfb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.fang{--b1:#ef7259;--b2:#dc4c34;--bd:var(--fangD);--tx:#fff;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.fern{--b1:#3fa477;--b2:#2a8059;--bd:var(--fernD);--tx:#fff;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.sun{--b1:#f8c95e;--b2:#eeaa2e;--bd:var(--sunD);--tx:#3b2706}
+.btn.plum{--b1:#8069bd;--b2:#61499b;--bd:var(--plumD);--tx:#fff;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn[disabled]{opacity:.45;pointer-events:none;filter:grayscale(.5)}
+.iconBtn{width:2.35em;height:2.35em;flex:0 0 auto;border:0;border-radius:12px;background:linear-gradient(180deg,#fffdf7,#f1e5cb);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d6c39b,0 8px 12px -8px rgba(60,40,10,.5);display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:var(--ink);transition:transform .1s,box-shadow .1s}
+.iconBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d6c39b}
+.small{font-size:.8em;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:.35em;padding:.28em .75em;border-radius:999px;background:#fffdf7;font-weight:900;font-size:.8em;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 #dccaa4,0 6px 10px -8px rgba(60,40,10,.5);white-space:nowrap;color:var(--ink)}
+.pill.fang{background:var(--fangL);color:var(--fangD)}
+.pill.fern{background:var(--fernL);color:var(--fernD)}
+.pill.sun{background:var(--sunL);color:#7a520a}
+.pill.plum{background:var(--plumL);color:var(--plumD)}
+.tinput{width:100%;background:#fff;border:0;border-radius:12px;padding:.6em .75em;color:var(--ink);outline:none;font-size:.92em;
+  box-shadow:inset 0 2px 4px rgba(90,60,20,.18),inset 0 0 0 1px rgba(169,132,79,.3)}
+.tinput:focus{box-shadow:inset 0 2px 4px rgba(90,60,20,.18),0 0 0 3px rgba(242,179,61,.45)}
+textarea.tinput{resize:vertical;min-height:60px;font:11px/1.3 ui-monospace,monospace;word-break:break-all}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{border:0;border-radius:10px;padding:.4em .75em;font-weight:900;font-size:.8em;background:#fffdf7;color:var(--ink2);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #dccaa4;transition:transform .1s,box-shadow .1s,background .15s}
+.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 #dccaa4}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:0 1px 0 #0f1728,inset 0 2px 5px rgba(0,0,0,.35);transform:translateY(2px)}
+input[type=range]{accent-color:var(--fang);width:min(180px,40vw)}
+
+/* ---------- MENU ---------- */
+.menuWrap{margin:auto;width:min(1020px,100%);display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);padding:6px 0 10px}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,26px);text-align:left}
+.logoCoin{position:relative;width:clamp(70px,12vh,108px);aspect-ratio:1;flex:0 0 auto;border-radius:50%;
+  background:linear-gradient(90deg,var(--fang) 50%,var(--fern) 50%);display:flex;align-items:center;justify-content:center;gap:.05em;
+  font-size:clamp(24px,4.4vh,40px);box-shadow:0 0 0 5px #fff,0 5px 0 5px #e0cfa9,0 20px 26px -8px rgba(60,40,10,.55);animation:bob 5s ease-in-out infinite}
+.logoCoin span{filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.logoCoin::after{content:"?";position:absolute;right:-6px;bottom:-6px;width:1.1em;height:1.1em;border-radius:50%;background:var(--sun);color:#3b2706;
+  font-size:.52em;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 4px 8px rgba(60,40,10,.4)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.kicker{font-size:.72em;font-weight:900;letter-spacing:.22em;color:var(--fernD);text-transform:uppercase}
+.titleTh{margin:.05em 0 0;font-size:clamp(32px,6.4vh,62px);line-height:1.02;font-weight:900;color:var(--ink);
+  text-shadow:0 2px 0 #fff,0 5px 0 var(--sun),0 12px 16px rgba(60,40,10,.3)}
+.titleEn{margin-top:.18em;font-size:clamp(15px,2.6vh,24px);font-weight:900;letter-spacing:.24em;color:var(--fang)}
+.titleEn i{font-family:var(--serif);color:var(--fern);letter-spacing:.05em;font-weight:700}
+.tagline{margin:.4em 0 0;color:var(--ink2);font-size:.88em;max-width:34em}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px)}
+.mode{display:flex;flex-direction:column;gap:.6em;padding:clamp(10px,1.6vh,16px);transition:transform .2s}
+.mode:hover{transform:translateY(-4px) rotate(-.4deg)}
+.art{position:relative;height:clamp(70px,13vh,118px);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.art::before,.art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.25)}
+.art::before{width:140%;height:90%;left:-20%;bottom:-55%;box-shadow:0 -4px 0 rgba(0,0,0,.08)}
+.art::after{width:80%;height:70%;right:-30%;bottom:-40%;background:rgba(255,255,255,.35)}
+.art .stk{position:relative;z-index:1;font-size:clamp(34px,6.4vh,58px);
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 6px rgba(60,40,10,.4))}
+.m-story .art{background:linear-gradient(160deg,#f07a62,#d9482f)}
+.m-quick .art{background:linear-gradient(160deg,#47ad7f,#257553)}
+.m-team .art{background:linear-gradient(160deg,#8670c4,#5a4394)}
+.mode h3{margin:0;font-size:1.05em;font-weight:900}
+.mode p{margin:0;font-size:.8em;color:var(--ink2);flex:1}
+.mode .btn{width:100%}
+.diffRow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.diffRow button{border:0;border-radius:10px;padding:.42em .1em;background:#fffdf7;font-weight:900;font-size:.74em;color:var(--ink2);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #dccaa4;display:flex;flex-direction:column;align-items:center;line-height:1.15;transition:transform .1s}
+.diffRow button small{font-size:.82em;opacity:.7}
+.diffRow button.sel{background:var(--fern);color:#fff;box-shadow:0 1px 0 var(--fernD),inset 0 2px 5px rgba(0,0,0,.25);transform:translateY(2px)}
+.menuFoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.menuFoot .sp{flex:1 1 20px}
+
+/* ---------- CAMPAIGN ---------- */
+.topbar{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ttl{min-width:0;flex:1}
+.ttl .a{font-weight:900;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl .b{font-size:.74em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:12px 2px 18px}
+.chapter{padding:0 12px 12px;overflow:hidden}
+.chHead{display:flex;align-items:center;gap:.6em;margin:0 -12px 9px;padding:.6em 12px;color:#fff}
+.t-fang .chHead{background:linear-gradient(180deg,#ec6a51,#d64a32)}
+.t-fern .chHead{background:linear-gradient(180deg,#3ea275,#287c56)}
+.t-sun .chHead{background:linear-gradient(180deg,#f6c157,#e9a52a);color:#3b2706}
+.t-plum .chHead{background:linear-gradient(180deg,#7d66b9,#5d4596)}
+.chNum{font-size:1.5em;font-weight:900;line-height:1;opacity:.95;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.chTitle{font-weight:900;font-size:.9em;line-height:1.15}
+.chapter.lockedCh{opacity:.55;filter:grayscale(.6)}
+.cases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.caseBtn{border:0;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 35% 30%,#fff,#f0e3c6);font-weight:900;font-size:.74em;
+  color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 3px 0 #d6c39b,0 7px 10px -7px rgba(60,40,10,.5);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1;transition:transform .12s}
+.caseBtn:hover{transform:translateY(-2px)}
+.caseBtn:active{transform:translateY(2px)}
+.caseBtn .st{font-size:.68em;color:var(--sunD);letter-spacing:-1px;min-height:.9em;margin-top:2px}
+.caseBtn.done{background:radial-gradient(circle at 35% 30%,#e9f8ef,#bfe4cf);box-shadow:inset 0 1px 0 #fff,0 3px 0 #8cc4a6}
+.caseBtn.locked{opacity:.4;pointer-events:none}
+
+/* ---------- LOBBY ---------- */
+.lobbyWrap{margin:auto;width:min(980px,100%);display:flex;flex-direction:column;gap:12px;padding:4px 0 12px}
+.lobbyGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+.block{padding:14px}
+.block h4{margin:0 0 .5em;font-size:.95em;font-weight:900;display:flex;align-items:center;gap:.4em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.5em 0;border-bottom:2px dotted rgba(169,132,79,.25);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.ticket{position:relative;padding:.8em 1em;border-radius:14px;background:linear-gradient(180deg,#fff7dc,#fbe6aa);box-shadow:var(--soft);
+  display:flex;align-items:center;gap:.7em}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#f7eedc;transform:translateY(-50%)}
+.ticket::before{left:-8px}.ticket::after{right:-8px}
+.ticket .code{font-weight:900;font-size:1.3em;letter-spacing:.22em;color:var(--ink)}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:3.2em}
+.standee{display:flex;flex-direction:column;align-items:center;gap:2px;width:5.2em;padding:.5em .2em;border-radius:14px;background:#fffdf7;box-shadow:var(--soft)}
+.standee .face{width:2.4em;height:2.4em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25em;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c,#ccc)}
+.standee .nm{font-size:.7em;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.standee .sc{font-size:.66em;color:var(--sunD);font-weight:900}
+.standee.off{opacity:.4}
+.netLog{font:10.5px/1.35 ui-monospace,monospace;color:var(--ink2);max-height:64px;overflow:auto;margin-top:6px;
+  background:rgba(255,255,255,.6);border-radius:10px;padding:.4em .6em}
+.netLog:empty{display:none}
+
+/* ---------- GAME ---------- */
+.hud{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.caseTicket{min-width:0;flex:1;padding:.34em .8em;border-radius:12px;background:linear-gradient(180deg,#fffdf6,#f5ead2);box-shadow:var(--soft);
+  border-left:5px solid var(--fang)}
+.caseName{font-weight:900;font-size:.94em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.caseSub{font-size:.7em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{display:flex;align-items:center;gap:.3em;padding:.36em .7em;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;
+  font-variant-numeric:tabular-nums;box-shadow:0 3px 0 #0f1728,0 8px 12px -8px rgba(0,0,0,.6)}
+.casebar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:.45em .6em}
+.brief{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:.5em;font-size:.82em;color:var(--ink2)}
+.brief .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic;font-family:var(--serif)}
+.pin{font-size:1.1em;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.tokens{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.token{display:flex;align-items:center;gap:.4em;padding:.16em .7em .16em .18em;border-radius:999px;background:#fff;font-size:.78em;font-weight:900;
+  color:var(--ink2);box-shadow:inset 0 1px 0 #fff,0 2px 0 #dccaa4,0 6px 10px -8px rgba(60,40,10,.5);white-space:nowrap}
+.token b{min-width:1.8em;height:1.8em;padding:0 .35em;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.02em;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.token.fang b{background:var(--fang)}.token.fern b{background:var(--fern)}.token.plum b{background:var(--plum)}
+.token.ink b{background:var(--ink3)}.token.ok b{background:var(--sun);color:#3b2706}
+.turnTag{background:var(--sunL);color:#6b4708}
+.scorebar{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:1px 1px 3px}
+.pchip{display:flex;align-items:center;gap:.35em;padding:.22em .7em .22em .25em;border-radius:999px;background:#fffdf7;font-size:.74em;font-weight:900;
+  white-space:nowrap;flex:0 0 auto;box-shadow:inset 0 1px 0 #fff,0 2px 0 #dccaa4}
+.pchip .av{width:1.7em;height:1.7em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 2px var(--c,#ccc)}
+.pchip .sc{color:var(--sunD)}
+.pchip.turn{background:var(--ink);color:#fff;box-shadow:0 2px 0 #0f1728}
+.pchip.turn .sc{color:var(--sun)}
+.pchip.off{opacity:.4}
+.tray{position:relative;flex:1 1 auto;min-height:0;display:flex;padding:clamp(6px,1.1vh,12px);border-radius:20px;
+  background:repeating-linear-gradient(93deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),linear-gradient(180deg,#e2c792,#d1ae78);
+  box-shadow:inset 0 4px 10px rgba(80,50,10,.35),inset 0 -2px 0 rgba(255,255,255,.3),0 1px 0 rgba(255,255,255,.7)}
+#board{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1vh,11px);overflow:auto;padding:2px}
+#board[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+#board[data-n="4"]{grid-template-columns:repeat(2,1fr)}
+#board[data-n="5"],#board[data-n="6"]{grid-template-columns:repeat(3,1fr)}
+#board[data-n="7"]{grid-template-columns:repeat(4,1fr)}
+@media (max-width:880px){
+  #board[data-n="3"]{grid-template-columns:1fr}
+  #board[data-n="4"],#board[data-n="5"],#board[data-n="6"],#board[data-n="7"]{grid-template-columns:repeat(2,1fr)}
+}
+.card{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#fffdf7,#f6ecd7);box-shadow:inset 0 1px 0 #fff,0 3px 0 #c9b083,0 14px 22px -14px rgba(60,35,5,.65);
+  transition:transform .2s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,background .25s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--fern)}
+.card.carn::before{background:var(--fang)}
+.card.deal{animation:deal .5s cubic-bezier(.2,1.2,.35,1) backwards}
+@keyframes deal{from{opacity:0;transform:translateY(-26px) rotate(-6deg) scale(.92)}to{opacity:1;transform:none}}
+.card.mark-culprit{background:linear-gradient(180deg,#fff6f2,#fbdcd1);transform:rotate(-.7deg) translateY(-2px);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d49380,0 0 0 2px var(--fang),0 16px 24px -14px rgba(168,55,31,.7)}
+.card.mark-innocent{background:linear-gradient(180deg,#f6fff9,#d9f0e3);transform:rotate(.5deg);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #8fc4a8,0 0 0 2px var(--fern),0 16px 24px -14px rgba(28,95,67,.6)}
+.cardTop{display:flex;align-items:center;gap:.5em;padding:.6em .6em .3em;flex:0 0 auto;position:relative}
+.portrait{width:2.7em;height:2.7em;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35em;
+  background:radial-gradient(circle at 35% 30%,#ffffff,var(--fernL));box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(46,138,98,.35),0 6px 10px -4px rgba(60,40,10,.5)}
+.card.carn .portrait{background:radial-gradient(circle at 35% 30%,#ffffff,var(--fangL));box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(226,85,61,.35),0 6px 10px -4px rgba(60,40,10,.5)}
+.portrait span{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 3px 2px rgba(60,40,10,.35))}
+.who{min-width:0;flex:1}
+.nm{font-weight:900;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:.35em;align-items:center;min-width:0;margin-top:2px}
+.diet{display:inline-flex;align-items:center;font-size:.64em;font-weight:900;padding:.14em .5em;border-radius:99px;background:var(--fernL);color:var(--fernD);white-space:nowrap}
+.diet.carn{background:var(--fangL);color:var(--fangD)}
+.job{font-size:.64em;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner{position:absolute;left:2.55em;top:2.35em;width:1.5em;height:1.5em;border-radius:50%;background:#fff;font-size:.72em;display:none;
+  align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--c,#ccc),0 3px 6px rgba(0,0,0,.25);z-index:2}
+.owner.show{display:flex}
+.bubble{position:relative;flex:1 1 auto;min-height:0;display:flex;margin:.25em .55em .45em}
+.bubble::before{content:"";position:absolute;left:1.1em;top:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0;
+  box-shadow:-1px -1px 0 rgba(169,132,79,.18)}
+.stmt{position:relative;flex:1;min-height:0;overflow:auto;padding:.5em .65em;background:#fff;border-radius:12px;font-family:var(--serif);
+  font-size:.87em;line-height:1.4;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(169,132,79,.18),0 2px 0 rgba(169,132,79,.2)}
+.ctrl{display:grid;grid-template-columns:1fr 1fr auto auto;gap:5px;padding:0 .55em .55em;flex:0 0 auto}
+.vb,.tfb{border:0;border-radius:10px;font-weight:900;font-size:.7em;padding:.55em .45em;background:#fff;color:var(--ink2);line-height:1;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d9c69f,0 6px 9px -6px rgba(60,40,10,.45);display:flex;align-items:center;justify-content:center;gap:.3em;
+  white-space:nowrap;transition:transform .1s,box-shadow .1s,background .15s,color .15s;min-width:0}
+.vb:active,.tfb:active{transform:translateY(2px);box-shadow:0 1px 0 #d9c69f}
+.tfb{min-width:2.9em}
+.card.mark-innocent .vb.inn{background:var(--fern);color:#fff;transform:translateY(2px);box-shadow:0 1px 0 var(--fernD),inset 0 2px 4px rgba(0,0,0,.25)}
+.card.mark-culprit .vb.cul{background:var(--fang);color:#fff;transform:translateY(2px);box-shadow:0 1px 0 var(--fangD),inset 0 2px 4px rgba(0,0,0,.25)}
+.tfb.t.on{background:var(--fern);color:#fff;transform:translateY(2px);box-shadow:0 1px 0 var(--fernD),inset 0 2px 4px rgba(0,0,0,.25)}
+.tfb.f.on{background:var(--plum);color:#fff;transform:translateY(2px);box-shadow:0 1px 0 var(--plumD),inset 0 2px 4px rgba(0,0,0,.25)}
+.stamp{position:absolute;right:.8em;top:38%;padding:.1em .5em;border:3px solid currentColor;border-radius:8px;font-weight:900;font-size:.78em;
+  letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;mix-blend-mode:multiply;z-index:3;
+  transition:opacity .15s,transform .28s cubic-bezier(.2,1.7,.4,1)}
+.stamp.g{color:var(--fang);transform:rotate(-13deg) scale(2)}
+.stamp.c{color:var(--fern);transform:rotate(10deg) scale(2)}
+.card.mark-culprit .stamp.g{opacity:.85;transform:rotate(-13deg) scale(1)}
+.card.mark-innocent .stamp.c{opacity:.85;transform:rotate(10deg) scale(1)}
+@media (max-width:880px){.job{display:none}}
+@media (max-width:560px),(max-height:700px){
+  .lblInn,.lblCul{display:none}
+  .cardTop{padding:.45em .45em .2em}
+  .portrait{width:2.25em;height:2.25em;font-size:1.15em}
+  .owner{left:2.1em;top:1.95em}
+  .stmt{font-size:.82em;padding:.4em .5em}
+  .ctrl{gap:4px;padding:0 .45em .45em}
+  .tfb{min-width:2.5em}
+}
+.actionbar{flex:0 0 auto;display:flex;gap:8px;align-items:center}
+.actionbar .grow{flex:1}
+.actionbar .btn{padding:.62em .85em}
+
+/* ---------- RESULT ---------- */
+.resWrap{margin:auto;width:min(980px,100%);display:flex;flex-direction:column;gap:12px;padding:6px 0 12px;align-items:center}
+.banner{position:relative;display:flex;align-items:center;gap:.5em;padding:.55em 2.6em;color:#fff;background:linear-gradient(180deg,#3fa477,#277a54);
+  clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);filter:drop-shadow(0 8px 10px rgba(60,40,10,.4));animation:banner .6s cubic-bezier(.2,1.4,.4,1)}
+.banner.lose{background:linear-gradient(180deg,#ec6a51,#c43f28)}
+.banner .big{font-size:clamp(20px,4.2vh,34px);font-weight:900;letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.banner .ico{font-size:clamp(22px,4.4vh,36px)}
+@keyframes banner{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.stars{display:flex;gap:.3em}
+.star{font-size:clamp(30px,6vh,50px);color:#e6d7b5;text-shadow:0 3px 0 #cdb98d}
+.star.on{color:var(--sun);text-shadow:0 3px 0 var(--sunD),0 8px 12px rgba(191,131,18,.45);animation:starPop .5s cubic-bezier(.2,1.8,.4,1) backwards}
+.star.on:nth-child(2){animation-delay:.15s}.star.on:nth-child(3){animation-delay:.3s}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.resStats{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.resGrid{display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;gap:12px;width:100%}
+.resGrid.solo{grid-template-columns:1fr}
+.rank{padding:12px}
+.rank h4,.chain h4{margin:.1em 0 .6em;font-weight:900;font-size:.95em}
+.rrow{display:flex;align-items:center;gap:.55em;padding:.45em .6em;border-radius:12px;background:#fff;box-shadow:0 2px 0 #e2d3b1;font-size:.86em}
+.rrow+.rrow{margin-top:6px}
+.rrow.first{background:linear-gradient(90deg,var(--sunL),#fff)}
+.rrow .pos{font-weight:900;color:var(--sunD);width:1.7em}
+.rrow .pn{flex:1;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow .sc{font-weight:900}
+.chain{padding:12px;max-height:44vh;overflow:auto;
+  background:repeating-linear-gradient(180deg,transparent 0 1.9em,rgba(120,160,200,.18) 1.9em calc(1.9em + 1px)),linear-gradient(180deg,#fffdf6,#f8f0de)}
+.step{display:flex;gap:.55em;padding:.38em 0;font-size:.83em;line-height:1.42}
+.step .k{flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85em;color:#fff;background:var(--ink3)}
+.k.t{background:var(--fern)}.k.f{background:var(--plum)}.k.g{background:var(--fang)}.k.n{background:var(--sunD)}
+.resBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.resBtns .btn{flex:1;min-width:130px;max-width:260px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.cf{position:absolute;top:-24px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;box-shadow:0 2px 2px rgba(0,0,0,.15)}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
+
+/* ---------- MODALS ---------- */
+.modalWrap{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,30,15,.45);backdrop-filter:blur(3px)}
+.modalWrap.show{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:relative;width:min(580px,100%);animation:sheetIn .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes sheetIn{from{transform:translateY(24px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.sheet::before{content:"";position:absolute;z-index:2;top:-13px;left:50%;width:120px;height:28px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(242,179,61,.62);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.modal{max-height:84vh;overflow:auto;padding:clamp(16px,2.6vh,24px)}
+.modal h3{margin:.1em 0 .5em;font-size:1.12em;font-weight:900;display:flex;align-items:center;gap:.4em}
+.modal p,.modal li{font-size:.87em;line-height:1.5;color:var(--ink2)}
+.modal ul{padding-left:1.15em;margin:.3em 0}
+.modal li{margin:.2em 0}
+.modalBtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.modalBtns .btn{flex:1;min-width:120px}
+.bot{display:flex;gap:.7em;align-items:center;margin-bottom:.4em}
+.bot .face{width:2.6em;height:2.6em;border-radius:50%;background:var(--plumL);display:flex;align-items:center;justify-content:center;font-size:1.4em;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--plum)}
+.hintBox{background:#fff;border-radius:12px;padding:.6em .75em;margin:.45em 0;font-size:.87em;line-height:1.45;box-shadow:0 2px 0 #e2d3b1;border-left:4px solid var(--plum)}
+.hintBox b{color:var(--plum)}
+.warnBox{background:var(--fangL);border-radius:12px;padding:.6em .75em;margin:.45em 0;font-size:.87em;line-height:1.45;color:#6b2516;border-left:4px solid var(--fang)}
+#toast{position:fixed;left:50%;bottom:clamp(70px,13vh,118px);z-index:900;transform:translateX(-50%) translateY(16px) rotate(-1deg);
+  background:var(--ink);color:#fff;padding:.62em 1.1em;border-radius:12px;font-size:.86em;font-weight:900;opacity:0;pointer-events:none;
+  transition:.25s;box-shadow:0 4px 0 #0f1728,0 14px 24px -10px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0) rotate(-1deg)}
+
+@media (max-width:820px){
+  .modes{grid-template-columns:1fr}
+  .hero{flex-direction:column;text-align:center}
+  .lobbyGrid,.resGrid{grid-template-columns:1fr}
+  .art{height:clamp(60px,10vh,90px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+
+<div id="errorPanel" hidden><button id="errClose" type="button">✕</button>
+  <b>⚠ SYSTEM NOTICE</b> — <span id="errComp">-</span><pre id="errMsg"></pre></div>
+
+<!-- ============ PAPER DIORAMA BACKGROUND ============ -->
+<div id="scene" aria-hidden="true">
+  <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b9dfe5"/><stop offset=".62" stop-color="#e3eed9"/><stop offset="1" stop-color="#f3e3c2"/>
+      </linearGradient>
+      <filter id="cut" x="-5%" y="-20%" width="110%" height="140%">
+        <feDropShadow dx="0" dy="-5" stdDeviation="5" flood-color="#4a3510" flood-opacity=".25"/>
+      </filter>
+    </defs>
+    <rect width="1440" height="900" fill="url(#gSky)"/>
+    <circle cx="1130" cy="200" r="92" fill="#f8d98a"/>
+    <circle cx="1130" cy="200" r="72" fill="#f5c55a" filter="url(#cut)"/>
+    <path filter="url(#cut)" fill="#c7e0b8" d="M0 540 C180 460 330 520 490 495 C660 470 770 420 950 452 C1120 482 1270 430 1440 462 L1440 900 L0 900Z"/>
+    <path filter="url(#cut)" fill="#9ccaa2" d="M0 630 C170 580 300 600 470 612 C650 624 790 552 990 584 C1170 612 1310 572 1440 594 L1440 900 L0 900Z"/>
+    <g fill="#4f9a74" filter="url(#cut)">
+      <polygon points="180,612 208,548 236,612"/><polygon points="226,606 248,560 270,606"/>
+      <polygon points="1060,598 1090,530 1120,598"/><polygon points="1110,594 1132,548 1154,594"/>
+      <polygon points="700,610 722,566 744,610"/>
+    </g>
+    <path filter="url(#cut)" fill="#66aa83" d="M0 722 C200 682 360 714 560 694 C760 674 910 716 1110 700 C1270 688 1370 706 1440 696 L1440 900 L0 900Z"/>
+    <g filter="url(#cut)">
+      <rect x="380" y="640" width="70" height="52" fill="#f2e6cc"/><polygon points="372,644 415,606 458,644" fill="#e2553d"/>
+      <rect x="404" y="664" width="18" height="28" fill="#a9844f"/>
+      <rect x="1240" y="636" width="60" height="46" fill="#f2e6cc"/><polygon points="1232,640 1270,606 1308,640" fill="#6a54a3"/>
+    </g>
+    <path filter="url(#cut)" fill="#dcc08f" d="M0 818 C240 788 520 808 760 798 C1000 788 1240 810 1440 796 L1440 900 L0 900Z"/>
+  </svg>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+</div>
+<svg id="grain" aria-hidden="true" width="100%" height="100%">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .55 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+<div id="vig" aria-hidden="true"></div>
+
+<div id="app">
+
+<!-- ============ MENU ============ -->
+<section id="screen-menu" class="screen active">
+  <div class="menuWrap">
+    <div class="hero">
+      <div class="logoCoin"><span>🦷</span><span>🌿</span></div>
+      <div>
+        <div class="kicker">Paperfold Vale · หุบเขากระดาษพับ</div>
+        <h1 class="titleTh">เขี้ยวหรือใบ</h1>
+        <div class="titleEn">FANG <i>or</i> FERN</div>
+        <p class="tagline" data-i18n="tagline">ศาลกระดาษไขความจริง — เกมตรรกะแบบร่วมมือสำหรับนักสืบ 1–5 คน</p>
+      </div>
+    </div>
+
+    <div class="modes">
+      <article class="mode paper m-story">
+        <div class="art"><span class="stk">📖</span></div>
+        <h3 data-i18n="mStoryT">สมุดนิทานคดี</h3>
+        <p data-i18n="mStoryD">12 บท × 5 คดี ความยากไต่ระดับ ปลดล็อกทีละคดี เก็บดาว</p>
+        <button class="btn fang" data-act="campaign">▶ <span data-i18n="mPlay">เปิดสมุด</span></button>
+      </article>
+      <article class="mode paper m-quick">
+        <div class="art"><span class="stk">🎲</span></div>
+        <h3 data-i18n="mQuickT">คดีด่วน</h3>
+        <div class="diffRow">
+          <button data-diff="easy"><span data-i18n="dEasy">ง่าย</span><small>3–4</small></button>
+          <button data-diff="medium"><span data-i18n="dMed">กลาง</span><small>4–5</small></button>
+          <button data-diff="hard"><span data-i18n="dHard">ยาก</span><small>5–6</small></button>
+          <button data-diff="expert"><span data-i18n="dExp">โหด</span><small>6–7</small></button>
+        </div>
+        <p data-i18n="mQuickD">สุ่มคดีใหม่ไม่ซ้ำ ทุกคดีพิสูจน์แล้วว่ามีคำตอบเดียว</p>
+        <button class="btn fern" data-act="openCase">🐾 <span data-i18n="mNewCase">เริ่มคดีใหม่</span></button>
+      </article>
+      <article class="mode paper m-team">
+        <div class="art"><span class="stk">🤝</span></div>
+        <h3 data-i18n="mTeamT">สืบด้วยกัน (P2P)</h3>
+        <p data-i18n="mTeamD">เครื่องโฮสต์รันเอนจิ้นทั้งหมด แชร์กระดานเดียวกัน คะแนนแยกรายคน</p>
+        <button class="btn plum" data-act="lobby">📡 <span data-i18n="mOnline">เข้าห้องสืบสวน</span></button>
+      </article>
+    </div>
+
+    <div class="menuFoot">
+      <button class="btn" data-act="rules">📜 <span data-i18n="mRules">กติกา</span></button>
+      <button class="btn" data-act="settings">⚙️ <span data-i18n="mSettings">ตั้งค่า</span></button>
+      <span class="sp"></span>
+      <span class="pill fern">🏅 <span data-i18n="sSolved">ปิดคดี</span> <b id="statSolved">0</b></span>
+      <span class="pill">⏱ <span data-i18n="sBest">ดีสุด</span> <b id="statBest">—</b></span>
+      <span class="pill fang">✗ <span data-i18n="sMiss">พลาด</span> <b id="statMiss">0</b></span>
+      <span class="pill sun">💎 <b id="statScore">0</b></span>
+    </div>
+    <div class="menuFoot small"><span id="modeLine">—</span><span id="menuNet"></span><span id="storeLine"></span></div>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGN ============ -->
+<section id="screen-campaign" class="screen">
+  <div class="topbar">
+    <button class="iconBtn" data-act="back" aria-label="back">←</button>
+    <div class="ttl"><div class="a">📖 <span data-i18n="cTitle">สมุดนิทานคดี</span></div>
+      <div class="b" data-i18n="cSub">ปิดคดีเพื่อปลดล็อกคดีถัดไป ความยากเพิ่มขึ้นทุกบท</div></div>
+    <span class="pill sun">★ <b id="starTotal">0</b>/180</span>
+  </div>
+  <div id="dossiers" class="chapters"></div>
+</section>
+
+<!-- ============ LOBBY ============ -->
+<section id="screen-lobby" class="screen">
+  <div class="lobbyWrap">
+    <div class="topbar">
+      <button class="iconBtn" data-act="back" aria-label="back">←</button>
+      <div class="ttl"><div class="a" data-i18n="lTitle">🤝 ห้องสืบสวนร่วม</div>
+        <div class="b" data-i18n="lSub">เครื่องโฮสต์รันเอนจิ้นทั้งหมด • คะแนนแยกรายผู้เล่น</div></div>
+      <span class="pill" id="netStatus">OFFLINE</span>
+    </div>
+    <div class="lobbyGrid">
+      <div class="paper block">
+        <h4>🪪 <span data-i18n="lBadge">บัตรนักสืบของคุณ</span></h4>
+        <div class="row"><span data-i18n="lName">ชื่อนักสืบ</span>
+          <input id="inName" class="tinput" style="max-width:220px" maxlength="14" placeholder="Detective"></div>
+        <div class="row" style="display:block"><div style="margin-bottom:6px" data-i18n="lAvatar">อวาตาร์</div><div class="seg" id="avatarSeg"></div></div>
+        <div class="row"><span data-i18n="lTransport">ช่องทาง</span>
+          <div class="seg"><button data-tr="bc" data-i18n="lBC">เครื่องเดียวกัน</button><button data-tr="rtc" data-i18n="lRTC">ทางไกล WebRTC</button></div></div>
+        <div id="paneBC">
+          <div class="row"><span data-i18n="lRoom">รหัสห้อง</span>
+            <input id="inRoom" class="tinput" style="max-width:150px;text-transform:uppercase" maxlength="6" placeholder="FERN12"></div>
+          <div class="modalBtns" style="margin-top:8px">
+            <button class="btn fang" data-act="hostBC">👑 <span data-i18n="lHost">สร้างห้อง</span></button>
+            <button class="btn fern" data-act="joinBC">🚪 <span data-i18n="lJoin">เข้าห้อง</span></button>
+          </div>
+          <p class="small" data-i18n="lBCHelp">เปิดเกมนี้อีกแท็บ/หน้าต่างบนเครื่องเดียวกัน แล้วใส่รหัสห้องเดียวกัน</p>
+        </div>
+        <div id="paneRTC" hidden>
+          <div class="seg" style="margin:8px 0">
+            <button data-act="rtcHostMode" id="rtcHostBtn" data-i18n="lRtcHost">ฉันเป็นโฮสต์</button>
+            <button data-act="rtcGuestMode" id="rtcGuestBtn" data-i18n="lRtcGuest">ฉันเป็นผู้เข้าร่วม</button>
+          </div>
+          <div id="rtcHostPane">
+            <p class="small" data-i18n="lRtcHostHelp">1) สร้างรหัสเชิญแล้วส่งให้เพื่อน 2) วางรหัสตอบกลับแล้วกดเชื่อมต่อ (ทำซ้ำได้สูงสุด 4 คน)</p>
+            <button class="btn sun" data-act="rtcOffer" style="width:100%;margin:6px 0">🔑 <span data-i18n="lMakeInvite">สร้างรหัสเชิญ</span></button>
+            <textarea id="outOffer" class="tinput" readonly placeholder="INVITE CODE"></textarea>
+            <button class="btn" data-act="copyOffer" style="width:100%;margin:6px 0">📋 <span data-i18n="lCopy">คัดลอก</span></button>
+            <textarea id="inAnswer" class="tinput" placeholder="PASTE ANSWER CODE"></textarea>
+            <button class="btn fern" data-act="rtcAccept" style="width:100%;margin-top:6px">🔗 <span data-i18n="lConnect">เชื่อมต่อ</span></button>
+          </div>
+          <div id="rtcGuestPane" hidden>
+            <p class="small" data-i18n="lRtcGuestHelp">1) วางรหัสเชิญจากโฮสต์ 2) สร้างรหัสตอบกลับ 3) ส่งกลับไปให้โฮสต์</p>
+            <textarea id="inOffer" class="tinput" placeholder="PASTE INVITE CODE"></textarea>
+            <button class="btn sun" data-act="rtcAnswer" style="width:100%;margin:6px 0">🔑 <span data-i18n="lMakeAnswer">สร้างรหัสตอบกลับ</span></button>
+            <textarea id="outAnswer" class="tinput" readonly placeholder="ANSWER CODE"></textarea>
+            <button class="btn" data-act="copyAnswer" style="width:100%;margin-top:6px">📋 <span data-i18n="lCopy">คัดลอก</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="paper block">
+        <h4>🏛️ <span data-i18n="lPlayers">นักสืบในห้อง</span> <span class="pill" id="plCount">0</span></h4>
+        <div class="ticket"><span style="font-size:1.4em">🎟️</span><div><div class="small" data-i18n="lRoom">รหัสห้อง</div><div class="code" id="roomShow">—</div></div></div>
+        <div class="plist" id="lobbyPlayers"></div>
+        <div class="netLog" id="netLog"></div>
+        <div class="modalBtns">
+          <button class="btn" data-act="leaveRoom" data-i18n="lLeave">ออกจากห้อง</button>
+          <button class="btn fang" data-act="mpStart" id="mpStartBtn">เริ่มคดี</button>
+        </div>
+        <p class="small" data-i18n="lTip">โฮสต์เลือกโหมดใดก็ได้จากเมนูหลัก (คดีด่วน/สมุดนิทาน) ผู้เล่นทุกคนจะถูกพาเข้ากระดานอัตโนมัติ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="screen-game" class="screen">
+  <header class="hud">
+    <button class="iconBtn" data-act="back" aria-label="back">←</button>
+    <div class="caseTicket"><div class="caseName" id="gCaseName">—</div><div class="caseSub" id="gCaseSub">—</div></div>
+    <span class="pill plum" id="gNetChip" hidden>📡 <b id="gNetTxt">—</b></span>
+    <div class="timer">⏱ <span id="gTimer">00:00</span></div>
+    <button class="iconBtn" data-act="rules" aria-label="rules">?</button>
+    <button class="iconBtn" data-act="settings" aria-label="settings">⚙</button>
+  </header>
+
+  <div class="casebar paper">
+    <div class="brief"><span class="pin">📌</span><span class="txt" id="gBrief">—</span></div>
+    <div class="tokens">
+      <div class="token fang"><b id="gK">1</b><span data-i18n="kCulprits">คนร้าย</span></div>
+      <div class="token fern"><b id="gT">2</b><span data-i18n="kTruths">พูดจริง</span></div>
+      <div class="token plum"><b id="gL">1</b><span data-i18n="kLies">โกหก</span></div>
+      <div class="token ink" id="gMarkChip"><b><span id="gMarks">0</span>/<span id="gMarksNeed">1</span></b><span data-i18n="kMarked">ชี้ตัว</span></div>
+      <span class="pill turnTag" id="gTurnChip" hidden>🎯 <b id="gTurn">—</b></span>
+    </div>
+  </div>
+
+  <div class="scorebar" id="scorebar" hidden>
+    <div class="pchip" id="pl0" hidden><span class="av">🐰</span><span class="pn">—</span><span class="sc">0</span></div>
+    <div class="pchip" id="pl1" hidden><span class="av">🐰</span><span class="pn">—</span><span class="sc">0</span></div>
+    <div class="pchip" id="pl2" hidden><span class="av">🐰</span><span class="pn">—</span><span class="sc">0</span></div>
+    <div class="pchip" id="pl3" hidden><span class="av">🐰</span><span class="pn">—</span><span class="sc">0</span></div>
+    <div class="pchip" id="pl4" hidden><span class="av">🐰</span><span class="pn">—</span><span class="sc">0</span></div>
+  </div>
+
+  <main class="tray">
+    <div id="board" data-n="4">
+      <article class="card" id="card0" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p0">🦊</span></div>
+          <div class="who"><div class="nm" id="nm0">—</div><div class="meta"><span class="diet" id="dt0">—</span><span class="job" id="jb0"></span></div></div>
+          <div class="owner" id="ow0"></div></div>
+        <div class="bubble"><div class="stmt" id="st0">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="0">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="0">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="0"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="0"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card1" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p1">🦊</span></div>
+          <div class="who"><div class="nm" id="nm1">—</div><div class="meta"><span class="diet" id="dt1">—</span><span class="job" id="jb1"></span></div></div>
+          <div class="owner" id="ow1"></div></div>
+        <div class="bubble"><div class="stmt" id="st1">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="1">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="1">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="1"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="1"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card2" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p2">🦊</span></div>
+          <div class="who"><div class="nm" id="nm2">—</div><div class="meta"><span class="diet" id="dt2">—</span><span class="job" id="jb2"></span></div></div>
+          <div class="owner" id="ow2"></div></div>
+        <div class="bubble"><div class="stmt" id="st2">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="2">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="2">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="2"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="2"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card3" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p3">🦊</span></div>
+          <div class="who"><div class="nm" id="nm3">—</div><div class="meta"><span class="diet" id="dt3">—</span><span class="job" id="jb3"></span></div></div>
+          <div class="owner" id="ow3"></div></div>
+        <div class="bubble"><div class="stmt" id="st3">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="3">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="3">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="3"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="3"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card4" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p4">🦊</span></div>
+          <div class="who"><div class="nm" id="nm4">—</div><div class="meta"><span class="diet" id="dt4">—</span><span class="job" id="jb4"></span></div></div>
+          <div class="owner" id="ow4"></div></div>
+        <div class="bubble"><div class="stmt" id="st4">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="4">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="4">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="4"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="4"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card5" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p5">🦊</span></div>
+          <div class="who"><div class="nm" id="nm5">—</div><div class="meta"><span class="diet" id="dt5">—</span><span class="job" id="jb5"></span></div></div>
+          <div class="owner" id="ow5"></div></div>
+        <div class="bubble"><div class="stmt" id="st5">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="5">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="5">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="5"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="5"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+      <article class="card" id="card6" hidden>
+        <div class="cardTop"><div class="portrait"><span id="p6">🦊</span></div>
+          <div class="who"><div class="nm" id="nm6">—</div><div class="meta"><span class="diet" id="dt6">—</span><span class="job" id="jb6"></span></div></div>
+          <div class="owner" id="ow6"></div></div>
+        <div class="bubble"><div class="stmt" id="st6">—</div></div>
+        <div class="ctrl">
+          <button class="vb inn" data-mk="inn" data-i="6">✓ <span class="lblInn">บริสุทธิ์</span></button>
+          <button class="vb cul" data-mk="cul" data-i="6">⛓ <span class="lblCul">คนร้าย</span></button>
+          <button class="tfb t" data-mk="tfT" data-i="6"><span class="lblT">จริง</span></button>
+          <button class="tfb f" data-mk="tfF" data-i="6"><span class="lblF">เท็จ</span></button></div>
+        <span class="stamp g"><span class="stG">คนร้าย</span></span><span class="stamp c"><span class="stC">พ้นผิด</span></span>
+      </article>
+    </div>
+  </main>
+
+  <footer class="actionbar">
+    <button class="btn" data-act="resetMarks" aria-label="reset">↺</button>
+    <button class="btn sun" data-act="hint" id="hintBtn">🦉 <span data-i18n="bHint">คำใบ้</span></button>
+    <button class="btn plum" id="passBtn" data-act="pass" hidden>🔄 <span data-i18n="bPass">ส่งต่อ</span></button>
+    <button class="btn fang grow" data-act="check">⚖️ <span data-i18n="bCheck">ตัดสินคดี</span></button>
+  </footer>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="screen-result" class="screen">
+  <div class="resWrap">
+    <div class="banner" id="resBanner"><span class="ico" id="resIcon">🏆</span><span class="big" id="resTitle">—</span></div>
+    <div class="stars"><span class="star" id="star0">★</span><span class="star" id="star1">★</span><span class="star" id="star2">★</span></div>
+    <div class="resStats">
+      <span class="pill">⏱ <b id="resTime">—</b></span>
+      <span class="pill fang">✗ <b id="resMiss">0</b></span>
+      <span class="pill plum">🦉 <b id="resHints">0</b></span>
+      <span class="pill sun">💎 <b id="resScore">0</b></span>
+    </div>
+    <div class="resGrid" id="resGrid">
+      <div class="paper rank" id="rankPanel" hidden>
+        <h4 data-i18n="rRank">🏆 คะแนนรายผู้เล่น</h4><div id="rankList"></div></div>
+      <div class="paper chain"><h4 data-i18n="rChain">🧠 สมุดบันทึกเหตุผล</h4><div id="chainList"></div></div>
+    </div>
+    <div class="resBtns">
+      <button class="btn" data-act="toMenu" data-i18n="rMenu">เมนูหลัก</button>
+      <button class="btn sun" data-act="replay" data-i18n="rReplay">เล่นคดีนี้ใหม่</button>
+      <button class="btn fern" data-act="next" data-i18n="rNext">คดีถัดไป ▶</button>
+    </div>
+  </div>
+  <div id="confetti"></div>
+</section>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modalWrap" id="modal-rules"><div class="sheet"><div class="modal paper">
+  <h3>📜 <span data-i18n="ruTitle">วิธีเล่น</span></h3><div id="rulesBody"></div>
+  <div class="modalBtns"><button class="btn fern" data-act="closeModal" data-i18n="close">ปิด</button></div>
+</div></div></div>
+
+<div class="modalWrap" id="modal-settings"><div class="sheet"><div class="modal paper">
+  <h3>⚙️ <span data-i18n="seTitle">ตั้งค่า</span></h3>
+  <div class="row"><span data-i18n="seLang">ภาษา / Language</span>
+    <div class="seg"><button data-set="lang" data-val="th">ไทย</button><button data-set="lang" data-val="en">EN</button></div></div>
+  <div class="row"><span data-i18n="seSfx">เสียงเอฟเฟกต์</span>
+    <div class="seg"><button data-set="sfx" data-val="1" data-i18n="on">เปิด</button><button data-set="sfx" data-val="0" data-i18n="off">ปิด</button></div>
+    <input type="range" id="rngSfx" min="0" max="100" step="1" aria-label="sfx volume"></div>
+  <div class="row"><span data-i18n="seMusic">ดนตรีกล่องเพลง</span>
+    <div class="seg"><button data-set="music" data-val="1" data-i18n="on">เปิด</button><button data-set="music" data-val="0" data-i18n="off">ปิด</button></div>
+    <input type="range" id="rngMus" min="0" max="100" step="1" aria-label="music volume"></div>
+  <div class="row"><span data-i18n="seBot">ผู้ช่วย ศ.พับพับ (คำใบ้)</span>
+    <div class="seg"><button data-set="bot" data-val="1" data-i18n="on">เปิด</button><button data-set="bot" data-val="0" data-i18n="off">ปิด</button></div></div>
+  <div class="row"><span data-i18n="seMode">โหมดเครื่องนี้</span>
+    <div class="seg"><button data-set="mode" data-val="solo" data-i18n="modeSolo">เดี่ยว</button><button data-set="mode" data-val="pass" data-i18n="modePass">ผลัดกันเล่น</button></div></div>
+  <div class="row"><span data-i18n="sePlayers">จำนวนนักสืบ (ผลัดกันเล่น)</span>
+    <div class="seg"><button data-set="players" data-val="1">1</button><button data-set="players" data-val="2">2</button><button data-set="players" data-val="3">3</button><button data-set="players" data-val="4">4</button><button data-set="players" data-val="5">5</button></div></div>
+  <div class="modalBtns">
+    <button class="btn" data-act="wipe" data-i18n="seWipe">ล้างความคืบหน้า</button>
+    <button class="btn fern" data-act="closeModal" data-i18n="close">ปิด</button></div>
+</div></div></div>
+
+<div class="modalWrap" id="modal-hint"><div class="sheet"><div class="modal paper">
+  <div class="bot"><div class="face">🦉</div><div><h3 style="margin:0" data-i18n="hiTitle">ศาสตราจารย์พับพับ</h3>
+    <div class="small" data-i18n="hiSub">ให้เบาะแสเชิงตรรกะเท่านั้น ไม่เฉลยคำตอบให้เอง</div></div></div>
+  <div id="hintList"></div>
+  <div class="modalBtns">
+    <button class="btn sun" data-act="nextHint" data-i18n="hiMore">ขอคำใบ้ถัดไป (−5)</button>
+    <button class="btn fern" data-act="closeModal" data-i18n="close">ปิด</button></div>
+</div></div></div>
+
+<div class="modalWrap" id="modal-wrong"><div class="sheet"><div class="modal paper">
+  <h3 id="wrongTitle">🧐 —</h3><div id="wrongBody"></div>
+  <div class="modalBtns">
+    <button class="btn" data-act="reveal" id="revealBtn" data-i18n="wReveal">ยอมแพ้ & ดูเฉลย</button>
+    <button class="btn fern" data-act="closeModal" data-i18n="wKeep">สืบต่อ</button></div>
+</div></div></div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+/* ================= 0 · SAFETY NET ================= */
+function showError(comp,err){
+  try{
+    var p=document.getElementById('errorPanel');
+    if(p){ p.hidden=false;
+      document.getElementById('errComp').textContent=String(comp);
+      document.getElementById('errMsg').textContent=(err&&err.stack)?err.stack:String(err); }
+  }catch(e){}
+  try{ console.error('['+comp+']',err); }catch(e){}
+}
+window.addEventListener('error',function(e){
+  var msg=String((e&&e.message)||'');
+  if(/ResizeObserver|^Script error\.?$/i.test(msg)) return;
+  showError('runtime',(e&&e.error)||msg);
+});
+window.addEventListener('unhandledrejection',function(e){ showError('promise',e&&e.reason); });
+function guard(name,fn){ try{ return fn(); }catch(err){ showError(name,err); return null; } }
+var $=function(id){ return document.getElementById(id); };
+function closestEl(el,sel){ while(el&&el.nodeType===1){ if(el.matches&&el.matches(sel)) return el; el=el.parentElement; } return null; }
+function setText(id,v){ var e=$(id); if(e) e.textContent=String(v); }
+function isActive(name){ var e=$('screen-'+name); return !!(e&&e.classList.contains('active')); }
+
+/* ================= 1 · SAFE STORAGE ================= */
+var Store=(function(){
+  var mem={},ok=false;
+  try{ var ls=window.localStorage; ls.setItem('__p','1'); ls.removeItem('__p'); ok=true; }catch(e){ ok=false; }
+  return {
+    ok:function(){ return ok; },
+    get:function(k){ try{ return ok?window.localStorage.getItem(k):(mem[k]||null); }catch(e){ ok=false; return mem[k]||null; } },
+    set:function(k,v){ mem[k]=v; try{ if(ok) window.localStorage.setItem(k,v); }catch(e){ ok=false; } }
+  };
+})();
+
+/* ================= 2 · CAST & STORY ================= */
+var ANIMALS=[
+ {id:'shark',th:'ฉลาม',en:'Shark',e:'🦈',d:'carn',job:{th:'คนเฝ้าสระ',en:'Pool Keeper'}},
+ {id:'panther',th:'เสือดำ',en:'Panther',e:'🐆',d:'carn',job:{th:'นักวิ่งกลางคืน',en:'Night Runner'}},
+ {id:'bear',th:'หมี',en:'Bear',e:'🐻',d:'carn',job:{th:'คนทำขนมปัง',en:'Baker'}},
+ {id:'tiger',th:'เสือโคร่ง',en:'Tiger',e:'🐯',d:'carn',job:{th:'ยามกลางคืน',en:'Night Guard'}},
+ {id:'fox',th:'จิ้งจอก',en:'Fox',e:'🦊',d:'carn',job:{th:'พ่อค้าเร่',en:'Peddler'}},
+ {id:'wolf',th:'หมาป่า',en:'Wolf',e:'🐺',d:'carn',job:{th:'บุรุษไปรษณีย์',en:'Postman'}},
+ {id:'croc',th:'จระเข้',en:'Crocodile',e:'🐊',d:'carn',job:{th:'คนแจวเรือ',en:'Ferryman'}},
+ {id:'owl',th:'นกฮูก',en:'Owl',e:'🦉',d:'carn',job:{th:'บรรณารักษ์',en:'Librarian'}},
+ {id:'eagle',th:'อินทรี',en:'Eagle',e:'🦅',d:'carn',job:{th:'คนส่งข่าว',en:'Sky Courier'}},
+ {id:'snake',th:'งู',en:'Snake',e:'🐍',d:'carn',job:{th:'นายหน้า',en:'Broker'}},
+ {id:'lion',th:'สิงโต',en:'Lion',e:'🦁',d:'carn',job:{th:'นายกเทศมนตรี',en:'Mayor'}},
+ {id:'cheetah',th:'เสือชีตาห์',en:'Cheetah',e:'🐅',d:'carn',job:{th:'นักกีฬา',en:'Athlete'}},
+ {id:'iguana',th:'อิกัวนา',en:'Iguana',e:'🦎',d:'herb',job:{th:'คนสวน',en:'Gardener'}},
+ {id:'peacock',th:'นกยูง',en:'Peacock',e:'🦚',d:'herb',job:{th:'ช่างตัดเสื้อ',en:'Tailor'}},
+ {id:'deer',th:'กวาง',en:'Deer',e:'🦌',d:'herb',job:{th:'ครูโรงเรียน',en:'Teacher'}},
+ {id:'rabbit',th:'กระต่าย',en:'Rabbit',e:'🐰',d:'herb',job:{th:'ตำรวจฝึกหัด',en:'Rookie Constable'}},
+ {id:'eleph',th:'ช้าง',en:'Elephant',e:'🐘',d:'herb',job:{th:'เจ้าของร้านไอติม',en:'Ice-cream Maker'}},
+ {id:'turtle',th:'เต่า',en:'Tortoise',e:'🐢',d:'herb',job:{th:'คุณยายเฝ้าสวน',en:'Park Granny'}},
+ {id:'sloth',th:'สลอธ',en:'Sloth',e:'🦥',d:'herb',job:{th:'เสมียน',en:'Clerk'}},
+ {id:'goat',th:'แพะ',en:'Goat',e:'🐐',d:'herb',job:{th:'ภารโรง',en:'Janitor'}},
+ {id:'koala',th:'โคอาลา',en:'Koala',e:'🐨',d:'herb',job:{th:'นักข่าว',en:'Reporter'}},
+ {id:'hippo',th:'ฮิปโป',en:'Hippo',e:'🦛',d:'herb',job:{th:'คนขับรถราง',en:'Tram Driver'}},
+ {id:'panda',th:'แพนด้า',en:'Panda',e:'🐼',d:'herb',job:{th:'พ่อครัว',en:'Chef'}},
+ {id:'sheep',th:'แกะ',en:'Sheep',e:'🐑',d:'herb',job:{th:'ผู้ช่วยนายกฯ',en:'Deputy Mayor'}}
+];
+var BYID={}; (function(){ var i; for(i=0;i<ANIMALS.length;i++) BYID[ANIMALS[i].id]=ANIMALS[i]; })();
+var CRIMES=[
+ {th:'พายบลูเบอร์รี่ของท่านนายกฯ หายไปจากขอบหน้าต่างศาลากลางกระดาษ',en:'The Mayor\u2019s blueberry pie vanished from the paper town-hall window.'},
+ {th:'ธงงานเทศกาลพับกระดาษถูกตัดขาดกลางดึก',en:'The Origami Festival banner was snipped in half at midnight.'},
+ {th:'ถ้วยรางวัลงานวิ่งประจำหุบเขาหายไปจากตู้โชว์',en:'The Vale Marathon trophy disappeared from its display case.'},
+ {th:'รั้วสวนผักของคุณยายเต่าถูกเหยียบพังเมื่อคืน',en:'Granny Tortoise\u2019s vegetable fence was trampled last night.'},
+ {th:'โคมถนนกระดาษทั้งซอยถูกพับเก็บตอนตีสาม',en:'Every paper street lamp on Crease Lane was folded away at 3 AM.'},
+ {th:'ซองจดหมายลับของศาลถูกแกะก่อนถึงมือผู้พิพากษา',en:'A sealed court envelope was opened before reaching the judge.'},
+ {th:'เค้กแต่งงานของคู่บ่าวสาวนกยูงถูกกัดไปหนึ่งคำใหญ่',en:'One huge bite was taken out of the peacock wedding cake.'},
+ {th:'กุญแจห้องเก็บของหายไปพร้อมขนมปังทั้งถาด',en:'The pantry key vanished along with a whole bread tray.'},
+ {th:'รถรางกระดาษถูกขับออกจากอู่ตอนตีสี่',en:'The paper tram was driven out of its depot at 4 AM.'},
+ {th:'ป้ายประกาศกลางจัตุรัสถูกระบายสีทับทั้งแผ่น',en:'The plaza notice board was painted over completely.'}
+];
+var CHAPTERS=[
+ {th:'พายหายไปไหน',en:'The Vanishing Pie'},{th:'เสียงกรอบแกรบตอนเที่ยงคืน',en:'Midnight Rustle'},
+ {th:'รั้วสวนพังยับ',en:'The Trampled Fence'},{th:'จดหมายถูกแกะ',en:'The Opened Letter'},
+ {th:'ซอยไร้แสง',en:'Lights-Out Lane'},{th:'เค้กโดนกัด',en:'The Bitten Cake'},
+ {th:'รถรางหนีเที่ยว',en:'The Runaway Tram'},{th:'ถ้วยรางวัลไร้เงา',en:'The Shadowless Trophy'},
+ {th:'ป้ายเลอะสี',en:'Paint on the Board'},{th:'กุญแจห้องเก็บของ',en:'The Pantry Key'},
+ {th:'พยานสองหน้า',en:'The Two-Faced Witness'},{th:'คดีสุดท้ายแห่งหุบเขา',en:'The Vale\u2019s Final Case'}
+];
+
+/* ================= 3 · I18N ================= */
+var DICT={
+ tagline:{th:'ศาลกระดาษไขความจริง — เกมตรรกะแบบร่วมมือสำหรับนักสืบ 1–5 คน',en:'A papercraft truth tribunal — cooperative logic deduction for 1–5 detectives'},
+ mStoryT:{th:'สมุดนิทานคดี',en:'Storybook Cases'}, mStoryD:{th:'12 บท × 5 คดี ความยากไต่ระดับ ปลดล็อกทีละคดี เก็บดาว',en:'12 chapters × 5 cases. Rising difficulty, unlock one by one, earn stars.'},
+ mPlay:{th:'เปิดสมุด',en:'Open the book'},
+ mQuickT:{th:'คดีด่วน',en:'Quick Case'}, mQuickD:{th:'สุ่มคดีใหม่ไม่ซ้ำ ทุกคดีพิสูจน์แล้วว่ามีคำตอบเดียว',en:'Fresh random cases — each one proven to have exactly one solution.'},
+ mNewCase:{th:'เริ่มคดีใหม่',en:'Start new case'},
+ mTeamT:{th:'สืบด้วยกัน (P2P)',en:'Play Together (P2P)'}, mTeamD:{th:'เครื่องโฮสต์รันเอนจิ้นทั้งหมด แชร์กระดานเดียวกัน คะแนนแยกรายคน',en:'The host runs the whole engine. One shared board, separate scores.'},
+ mOnline:{th:'เข้าห้องสืบสวน',en:'Enter the room'},
+ mRules:{th:'กติกา',en:'Rules'}, mSettings:{th:'ตั้งค่า',en:'Settings'},
+ dEasy:{th:'ง่าย',en:'Easy'}, dMed:{th:'กลาง',en:'Medium'}, dHard:{th:'ยาก',en:'Hard'}, dExp:{th:'โหด',en:'Expert'},
+ sSolved:{th:'ปิดคดี',en:'Closed'}, sBest:{th:'ดีสุด',en:'Best'}, sMiss:{th:'พลาด',en:'Misses'},
+ cTitle:{th:'สมุดนิทานคดี',en:'Storybook Cases'}, cSub:{th:'ปิดคดีเพื่อปลดล็อกคดีถัดไป ความยากเพิ่มขึ้นทุกบท',en:'Close a case to unlock the next. Every chapter gets harder.'},
+ lTitle:{th:'🤝 ห้องสืบสวนร่วม',en:'🤝 Shared Investigation Room'}, lSub:{th:'เครื่องโฮสต์รันเอนจิ้นทั้งหมด • คะแนนแยกรายผู้เล่น',en:'Host runs the whole engine • per-player scoring'},
+ lBadge:{th:'บัตรนักสืบของคุณ',en:'Your detective badge'}, lName:{th:'ชื่อนักสืบ',en:'Name'}, lAvatar:{th:'อวาตาร์',en:'Avatar'},
+ lTransport:{th:'ช่องทาง',en:'Connection'}, lBC:{th:'เครื่องเดียวกัน',en:'Same device'}, lRTC:{th:'ทางไกล WebRTC',en:'Remote WebRTC'},
+ lRoom:{th:'รหัสห้อง',en:'Room code'}, lHost:{th:'สร้างห้อง',en:'Create room'}, lJoin:{th:'เข้าห้อง',en:'Join room'},
+ lBCHelp:{th:'เปิดเกมนี้อีกแท็บ/หน้าต่างบนเครื่องเดียวกัน แล้วใส่รหัสห้องเดียวกัน',en:'Open this game in another tab/window on the same device with the same room code.'},
+ lRtcHost:{th:'ฉันเป็นโฮสต์',en:'I am the host'}, lRtcGuest:{th:'ฉันเป็นผู้เข้าร่วม',en:'I am a guest'},
+ lRtcHostHelp:{th:'1) สร้างรหัสเชิญแล้วส่งให้เพื่อน 2) วางรหัสตอบกลับแล้วกดเชื่อมต่อ (ทำซ้ำได้สูงสุด 4 คน)',en:'1) Create an invite and send it. 2) Paste their answer and connect. Repeat for up to 4 guests.'},
+ lRtcGuestHelp:{th:'1) วางรหัสเชิญจากโฮสต์ 2) สร้างรหัสตอบกลับ 3) ส่งกลับไปให้โฮสต์',en:'1) Paste the host invite. 2) Create your answer. 3) Send it back.'},
+ lMakeInvite:{th:'สร้างรหัสเชิญ',en:'Create invite'}, lMakeAnswer:{th:'สร้างรหัสตอบกลับ',en:'Create answer'},
+ lCopy:{th:'คัดลอก',en:'Copy'}, lConnect:{th:'เชื่อมต่อ',en:'Connect'},
+ lPlayers:{th:'นักสืบในห้อง',en:'Detectives here'}, lLeave:{th:'ออกจากห้อง',en:'Leave room'},
+ lStart:{th:'เริ่มคดี (โฮสต์)',en:'Start case (host)'}, lRejoin:{th:'กลับเข้าคดี',en:'Rejoin case'}, lWait:{th:'รอโฮสต์…',en:'Waiting for host…'},
+ lTip:{th:'โฮสต์เลือกโหมดใดก็ได้จากเมนูหลัก (คดีด่วน/สมุดนิทาน) ผู้เล่นทุกคนจะถูกพาเข้ากระดานอัตโนมัติ',en:'The host may pick any mode from the main menu (Quick / Storybook) — everyone is pulled onto the board automatically.'},
+ kCulprits:{th:'คนร้าย',en:'Culprits'}, kTruths:{th:'พูดจริง',en:'Truths'}, kLies:{th:'โกหก',en:'Lies'}, kMarked:{th:'ชี้ตัว',en:'Accused'},
+ bHint:{th:'คำใบ้',en:'Hint'}, bCheck:{th:'ตัดสินคดี',en:'Check Solution'}, bPass:{th:'ส่งต่อ',en:'Pass'},
+ rChain:{th:'🧠 สมุดบันทึกเหตุผล',en:'🧠 Reasoning log'}, rRank:{th:'🏆 คะแนนรายผู้เล่น',en:'🏆 Per-player scores'},
+ rMenu:{th:'เมนูหลัก',en:'Main menu'}, rReplay:{th:'เล่นคดีนี้ใหม่',en:'Replay case'}, rNext:{th:'คดีถัดไป ▶',en:'Next case ▶'},
+ ruTitle:{th:'วิธีเล่น',en:'How to play'}, seTitle:{th:'ตั้งค่า',en:'Settings'},
+ seLang:{th:'ภาษา / Language',en:'Language'}, seSfx:{th:'เสียงเอฟเฟกต์',en:'Sound effects'}, seMusic:{th:'ดนตรีกล่องเพลง',en:'Music box'},
+ seBot:{th:'ผู้ช่วย ศ.พับพับ (คำใบ้)',en:'Prof. Fold assistant (hints)'},
+ sePlayers:{th:'จำนวนนักสืบ (ผลัดกันเล่น)',en:'Detectives (Pass & Play)'}, seMode:{th:'โหมดเครื่องนี้',en:'Local mode'},
+ modeSolo:{th:'เดี่ยว',en:'Solo'}, modePass:{th:'ผลัดกันเล่น',en:'Pass & Play'}, seWipe:{th:'ล้างความคืบหน้า',en:'Wipe progress'},
+ on:{th:'เปิด',en:'On'}, off:{th:'ปิด',en:'Off'}, close:{th:'ปิด',en:'Close'},
+ hiTitle:{th:'ศาสตราจารย์พับพับ',en:'Professor Fold'}, hiSub:{th:'ให้เบาะแสเชิงตรรกะเท่านั้น ไม่เฉลยคำตอบให้เอง',en:'Logical nudges only — never reveals the answer by itself.'},
+ hiMore:{th:'ขอคำใบ้ถัดไป (−5)',en:'Another hint (−5)'},
+ wReveal:{th:'ยอมแพ้ & ดูเฉลย',en:'Give up & reveal'}, wKeep:{th:'สืบต่อ',en:'Keep investigating'},
+ innocent:{th:'บริสุทธิ์',en:'Innocent'}, culprit:{th:'คนร้าย',en:'Culprit'}, tfT:{th:'จริง',en:'True'}, tfF:{th:'เท็จ',en:'Lie'},
+ stampG:{th:'คนร้าย',en:'Guilty'}, stampC:{th:'พ้นผิด',en:'Cleared'},
+ carn:{th:'🦷 กินเนื้อ',en:'🦷 Carnivore'}, herb:{th:'🌿 กินพืช',en:'🌿 Herbivore'},
+ needMarks:{th:'ต้องชี้ตัวคนร้ายให้ครบ {n} ตัวก่อนตัดสิน',en:'Accuse exactly {n} culprit(s) before checking.'},
+ solved:{th:'ปิดคดีสำเร็จ!',en:'CASE CLOSED!'}, failed:{th:'คดียังไม่คลี่คลาย',en:'CASE UNSOLVED'},
+ wrongT:{th:'🧐 ยังไม่ลงตัว',en:'🧐 That doesn\u2019t add up'},
+ hintNoMore:{th:'ศ.พับพับหมดคำใบ้แล้ว — ที่เหลือต้องใช้สมองของคุณ!',en:'Prof. Fold is out of hints — the rest is up to you!'},
+ botOff:{th:'ผู้ช่วยถูกปิดอยู่ในการตั้งค่า',en:'The assistant is turned off in Settings'},
+ wiped:{th:'ล้างข้อมูลแล้ว',en:'Progress wiped'}, locked:{th:'ยังไม่ปลดล็อก',en:'Locked'},
+ genFail:{th:'สร้างคดีไม่สำเร็จ ใช้คดีสำรองแทน',en:'Generator fallback case used'},
+ hostOnly:{th:'เฉพาะโฮสต์เท่านั้นที่เลือกคดีได้',en:'Only the host can pick the case'},
+ waitHost:{th:'รอโฮสต์เริ่มคดี…',en:'Waiting for the host…'},
+ joined:{th:'{n} เข้าร่วมห้องแล้ว',en:'{n} joined the room'}, leftRoom:{th:'{n} ออกจากห้อง',en:'{n} left the room'},
+ roomNeed:{th:'กรุณาใส่รหัสห้อง',en:'Please enter a room code'},
+ noBC:{th:'เบราว์เซอร์นี้ไม่รองรับการเชื่อมหลายแท็บ',en:'Multi-tab channel not supported here'},
+ noRTC:{th:'เบราว์เซอร์นี้ไม่รองรับ WebRTC',en:'WebRTC is not supported here'},
+ copied:{th:'คัดลอกแล้ว',en:'Copied'}, connected:{th:'เชื่อมต่อสำเร็จ',en:'Connected'}, badCode:{th:'รหัสไม่ถูกต้อง',en:'Invalid code'},
+ memOnly:{th:'⚠ บันทึกลงเครื่องไม่ได้ (sandbox) — ความคืบหน้าอยู่แค่รอบนี้',en:'⚠ Storage blocked (sandbox) — progress lasts this session only'},
+ hostLeft:{th:'โฮสต์ออกจากห้องแล้ว',en:'The host left the room'},
+ netOn:{th:'📡 เชื่อมต่อห้อง {r} อยู่',en:'📡 Connected to room {r}'},
+ you:{th:'คุณ',en:'you'}
+};
+function tr(k){ var e=DICT[k]; if(!e) return k; return e[S.lang]||e.en||k; }
+
+/* ================= 4 · HELPERS ================= */
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function ri(rng,n){ return Math.floor(rng()*n); }
+function pick(rng,a){ return a[ri(rng,a.length)]; }
+function shuffle(rng,arr){ var a=arr.slice(),i,j,t; for(i=a.length-1;i>0;i--){ j=ri(rng,i+1); t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function range(n){ var a=[],i; for(i=0;i<n;i++) a.push(i); return a; }
+function popcount(x){ var c=0; while(x){ x&=x-1; c++; } return c; }
+function maskArr(m,n){ var a=[],i; for(i=0;i<n;i++) a.push(((m>>i)&1)===1); return a; }
+function fmtTime(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60),x=s%60; return (m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
+function cap(s){ return s?s.charAt(0).toUpperCase()+s.slice(1):s; }
+function uid(){ return 'P'+Math.random().toString(36).slice(2,8).toUpperCase(); }
+
+/* ================= 5 · LOGIC ENGINE ================= */
+function cmpOp(v,op,n){ return op==='='?v===n:v>=n; }
+function evalNode(nd,c){
+  var i,k;
+  switch(nd.t){
+    case 'culprit': return c.cul[nd.i];
+    case 'innocent': return !c.cul[nd.i];
+    case 'truth': return c.tru[nd.i];
+    case 'lie': return !c.tru[nd.i];
+    case 'dietDidIt': for(i=0;i<c.n;i++) if(c.cul[i]&&c.cast[i].d===nd.d) return true; return false;
+    case 'noDietCulprit': for(i=0;i<c.n;i++) if(c.cul[i]&&c.cast[i].d===nd.d) return false; return true;
+    case 'allCulpritsDiet': for(i=0;i<c.n;i++) if(c.cul[i]&&c.cast[i].d!==nd.d) return false; return true;
+    case 'countLiars': k=0; for(i=0;i<c.n;i++) if(!c.tru[i]) k++; return cmpOp(k,nd.op,nd.n);
+    case 'groupCulpritCount': k=0; for(i=0;i<nd.list.length;i++) if(c.cul[nd.list[i]]) k++; return cmpOp(k,nd.op,nd.n);
+    case 'groupLiarCount': k=0; for(i=0;i<nd.list.length;i++) if(!c.tru[nd.list[i]]) k++; return cmpOp(k,nd.op,nd.n);
+    case 'and': return evalNode(nd.a,c)&&evalNode(nd.b,c);
+    case 'or': return evalNode(nd.a,c)||evalNode(nd.b,c);
+    case 'if': return (!evalNode(nd.a,c))||evalNode(nd.b,c);
+    case 'xor': return evalNode(nd.a,c)!==evalNode(nd.b,c);
+    case 'not': return !evalNode(nd.a,c);
+  }
+  return false;
+}
+function analyze(cast,stmts,K){
+  var n=cast.length,models=[],byT={},cm,tm,i,ok,cul,tru,mo,ctx;
+  for(cm=0;cm<(1<<n);cm++){
+    if(popcount(cm)!==K) continue;
+    cul=maskArr(cm,n);
+    for(tm=0;tm<(1<<n);tm++){
+      tru=maskArr(tm,n); ok=true; ctx={cul:cul,tru:tru,cast:cast,n:n};
+      for(i=0;i<n;i++){ if(evalNode(stmts[i],ctx)!==tru[i]){ ok=false; break; } }
+      if(ok){ mo={cm:cm,tm:tm,trues:popcount(tm)}; models.push(mo); if(!byT[mo.trues]) byT[mo.trues]=[]; byT[mo.trues].push(mo); }
+    }
+  }
+  return {models:models,byT:byT};
+}
+function aName(cast,i,lang){ var a=cast[i]; return lang==='th'?a.th:a.en; }
+function dietWord(d,lang){ if(lang==='th') return d==='carn'?'สัตว์กินเนื้อ':'สัตว์กินพืช'; return d==='carn'?'carnivore':'herbivore'; }
+function subjOf(c,i){ if(i===c.sp) return c.lang==='th'?'ฉัน':'I'; return aName(c.cast,i,c.lang); }
+function beOf(c,i){ return i===c.sp?'am':'is'; }
+function listNames(c,list){
+  var nm=list.map(function(i){ return aName(c.cast,i,c.lang); });
+  if(c.lang==='th') return nm.join(' และ ');
+  if(nm.length<2) return nm[0]||'';
+  return nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1];
+}
+function clause(nd,c){
+  var L=c.lang,th=(L==='th'),q=(nd.op==='=');
+  switch(nd.t){
+    case 'culprit': return th?(subjOf(c,nd.i)+'เป็นคนร้าย'):(subjOf(c,nd.i)+' '+beOf(c,nd.i)+' guilty');
+    case 'innocent': return th?(subjOf(c,nd.i)+'บริสุทธิ์'):(subjOf(c,nd.i)+' '+beOf(c,nd.i)+' innocent');
+    case 'truth': return th?(subjOf(c,nd.i)+'พูดความจริง'):(subjOf(c,nd.i)+' '+beOf(c,nd.i)+' telling the truth');
+    case 'lie': return th?(subjOf(c,nd.i)+'กำลังโกหก'):(subjOf(c,nd.i)+' '+beOf(c,nd.i)+' lying');
+    case 'dietDidIt': return th?('มี'+dietWord(nd.d,L)+'เป็นคนร้าย'):('a '+dietWord(nd.d,L)+' is guilty');
+    case 'noDietCulprit': return th?('ไม่มี'+dietWord(nd.d,L)+'ตัวไหนเป็นคนร้าย'):('no '+dietWord(nd.d,L)+' is guilty');
+    case 'allCulpritsDiet': return th?('คนร้ายทุกตัวเป็น'+dietWord(nd.d,L)):('every culprit is a '+dietWord(nd.d,L));
+    case 'countLiars': return th?('มีพวกเรา'+(q?'พอดี ':'อย่างน้อย ')+nd.n+' ตัวที่กำลังโกหก'):((q?'exactly ':'at least ')+nd.n+' of us '+(nd.n===1?'is':'are')+' lying');
+    case 'groupCulpritCount': return th?('ใน '+listNames(c,nd.list)+' มีคนร้าย'+(q?'พอดี ':'อย่างน้อย ')+nd.n+' ตัว'):((q?'exactly ':'at least ')+nd.n+' of '+listNames(c,nd.list)+' '+(nd.n===1?'is':'are')+' guilty');
+    case 'groupLiarCount': return th?('ใน '+listNames(c,nd.list)+' มีคนโกหก'+(q?'พอดี ':'อย่างน้อย ')+nd.n+' ตัว'):((q?'exactly ':'at least ')+nd.n+' of '+listNames(c,nd.list)+' '+(nd.n===1?'is':'are')+' lying');
+    case 'and': return th?(clause(nd.a,c)+' และ '+clause(nd.b,c)):(clause(nd.a,c)+' and '+clause(nd.b,c));
+    case 'or': return th?(clause(nd.a,c)+' หรือไม่ก็ '+clause(nd.b,c)):('either '+clause(nd.a,c)+' or '+clause(nd.b,c));
+    case 'if': return th?('ถ้า'+clause(nd.a,c)+' แล้ว'+clause(nd.b,c)):('if '+clause(nd.a,c)+', then '+clause(nd.b,c));
+    case 'xor': return th?('มีเพียงข้อเดียวที่จริง: '+clause(nd.a,c)+' / '+clause(nd.b,c)):('exactly one of these is true: '+clause(nd.a,c)+' / '+clause(nd.b,c));
+    case 'not': return th?('ไม่จริงที่ว่า '+clause(nd.a,c)):('it is not true that '+clause(nd.a,c));
+  }
+  return '?';
+}
+function sentence(nd,cast,sp,lang){
+  if(nd.t==='dietDidIt') return lang==='th'?(dietWord(nd.d,lang)+'เป็นคนทำ!'):('A '+dietWord(nd.d,lang)+' did it!');
+  var s=clause(nd,{cast:cast,sp:sp,lang:lang});
+  return lang==='th'?s:(cap(s)+'.');
+}
+function genAtom(rng,cast,sp,allowSelf){
+  var n=cast.length,kinds=['culprit','innocent','innocent','lie','truth','dietDidIt','noDietCulprit'],k=pick(rng,kinds);
+  function other(){ var x; if(n<2) return sp; do{ x=ri(rng,n); }while(x===sp); return x; }
+  if(k==='culprit'||k==='innocent') return {t:k,i:(allowSelf&&rng()<0.3)?sp:other()};
+  if(k==='lie'||k==='truth') return {t:k,i:other()};
+  return {t:k,d:rng()<0.6?'carn':'herb'};
+}
+function same(a,b){ return JSON.stringify(a)===JSON.stringify(b); }
+function numSort(x,y){ return x-y; }
+function genTier(rng,cast,sp,tier){
+  var n=cast.length,others=range(n).filter(function(x){ return x!==sp; }),a,b,r,take;
+  if(tier===1) return genAtom(rng,cast,sp,true);
+  r=rng();
+  if(tier===2){
+    if(r<0.34){ a=genAtom(rng,cast,sp,true); b=genAtom(rng,cast,sp,false); if(same(a,b)) return null; return {t:(rng()<0.55?'and':'or'),a:a,b:b}; }
+    if(r<0.54){ if(others.length<2) return null; return {t:'groupCulpritCount',list:shuffle(rng,others).slice(0,2).sort(numSort),op:(rng()<0.5?'=':'>='),n:1}; }
+    if(r<0.72) return {t:'countLiars',op:(rng()<0.5?'=':'>='),n:1+ri(rng,Math.max(1,n-2))};
+    if(r<0.88) return {t:'allCulpritsDiet',d:(rng()<0.6?'carn':'herb')};
+    return genAtom(rng,cast,sp,true);
+  }
+  if(r<0.38){ a=genAtom(rng,cast,sp,false); b=genAtom(rng,cast,sp,true); if(same(a,b)) return null; return {t:'if',a:a,b:b}; }
+  if(r<0.58){ a=genAtom(rng,cast,sp,true); b=genAtom(rng,cast,sp,false); if(same(a,b)) return null; return {t:'xor',a:a,b:b}; }
+  if(r<0.76){ if(others.length<2) return null; take=2+((rng()<0.4&&others.length>2)?1:0);
+    return {t:'groupLiarCount',list:shuffle(rng,others).slice(0,take).sort(numSort),op:(rng()<0.6?'=':'>='),n:1}; }
+  if(r<0.9){ a=genAtom(rng,cast,sp,true); b=genAtom(rng,cast,sp,false); if(same(a,b)) return null; return {t:'not',a:{t:'and',a:a,b:b}}; }
+  return genTier(rng,cast,sp,2);
+}
+function genStatement(rng,cast,sp,tiers,seen){
+  var i,nd,key;
+  for(i=0;i<18;i++){ nd=genTier(rng,cast,sp,pick(rng,tiers)); if(!nd) continue;
+    key=JSON.stringify(nd); if(seen.indexOf(key)>=0) continue; seen.push(key); return nd; }
+  return {t:'innocent',i:sp};
+}
+function pickCast(rng,n){
+  var carn=shuffle(rng,ANIMALS.filter(function(a){ return a.d==='carn'; }));
+  var herb=shuffle(rng,ANIMALS.filter(function(a){ return a.d==='herb'; }));
+  var nc=Math.max(1,Math.min(n-1,1+ri(rng,n-1)));
+  return shuffle(rng,carn.slice(0,nc).concat(herb.slice(0,n-nc)));
+}
+var DIFFS={
+  easy:{nMin:3,nMax:4,kMin:1,kMax:1,tiers:[1]},
+  medium:{nMin:4,nMax:5,kMin:1,kMax:2,tiers:[1,1,2]},
+  hard:{nMin:5,nMax:6,kMin:1,kMax:2,tiers:[1,2,2,3]},
+  expert:{nMin:6,nMax:7,kMin:2,kMax:3,tiers:[2,3,3]}
+};
+function dossierCfg(d){
+  if(d<=2) return {nMin:3,nMax:4,kMin:1,kMax:1,tiers:[1]};
+  if(d<=4) return {nMin:4,nMax:4,kMin:1,kMax:1,tiers:[1,1,2]};
+  if(d<=6) return {nMin:4,nMax:5,kMin:1,kMax:2,tiers:[1,2]};
+  if(d<=8) return {nMin:5,nMax:6,kMin:1,kMax:2,tiers:[1,2,2,3]};
+  if(d<=10) return {nMin:5,nMax:6,kMin:2,kMax:3,tiers:[1,2,3,3]};
+  return {nMin:6,nMax:7,kMin:2,kMax:3,tiers:[2,3,3]};
+}
+function hydrate(cs){ cs.cast=cs.castIds.map(function(id){ return BYID[id]||ANIMALS[0]; }); cs.n=cs.cast.length; return cs; }
+function buildCase(seed,cfg,diff,label){
+  var rng=mulberry32(seed>>>0),att,n,K,cast,stmts,seen,i,res,keys,cands,t,grp;
+  for(att=0;att<300;att++){
+    n=cfg.nMin+ri(rng,cfg.nMax-cfg.nMin+1);
+    K=cfg.kMin+ri(rng,cfg.kMax-cfg.kMin+1);
+    if(K>=n) K=n-1; if(K<1) K=1;
+    cast=pickCast(rng,n); stmts=[]; seen=[];
+    for(i=0;i<n;i++) stmts.push(genStatement(rng,cast,i,cfg.tiers,seen));
+    res=analyze(cast,stmts,K);
+    if(res.models.length<2) continue;
+    keys=Object.keys(res.byT).filter(function(k){ return res.byT[k].length===1; });
+    if(!keys.length) continue;
+    cands=keys.filter(function(k){ var v=parseInt(k,10); return v>0&&v<n; });
+    if(!cands.length) cands=keys;
+    t=cands[ri(rng,cands.length)]; grp=res.byT[t];
+    return hydrate({castIds:cast.map(function(a){ return a.id; }),stmts:stmts,K:K,n:n,T:grp[0].trues,L:n-grp[0].trues,
+      diff:diff,label:label,crimeIdx:ri(rng,CRIMES.length),seed:seed,target:Math.round(40+n*22+K*25),sol:grp[0],models:res.models});
+  }
+  return null;
+}
+function fallbackCase(label){
+  var ids=['fox','deer','bear'],cast=ids.map(function(id){ return BYID[id]; });
+  var stmts=[{t:'culprit',i:1},{t:'innocent',i:1},{t:'lie',i:0}];
+  var res=analyze(cast,stmts,1),g=res.byT[1][0];
+  return hydrate({castIds:ids,stmts:stmts,K:1,n:3,T:g.trues,L:3-g.trues,diff:'easy',label:label||'CASE 0-0',crimeIdx:0,seed:1,target:90,sol:g,models:res.models});
+}
+function publicCase(cs){
+  return {castIds:cs.castIds,stmts:cs.stmts,K:cs.K,n:cs.n,T:cs.T,L:cs.L,diff:cs.diff,label:cs.label,crimeIdx:cs.crimeIdx,seed:cs.seed,target:cs.target};
+}
+
+/* ================= 6 · STATE ================= */
+var SAVE='fangfern_save_v1';
+var S={lang:'th',sfx:1,music:1,sv:80,mv:55,bot:1,players:1,mode:'solo',diff:'easy',progress:0,stars:{},solved:0,miss:0,best:null,score:0,name:'',avatar:'🐰'};
+var G={cs:null,marks:[],tf:[],markOwner:[],tfOwner:[],secs:0,timer:null,hints:0,miss:0,hintObjs:[],mode:'open',dIdx:-1,
+  turn:0,scored:false,phase:'idle',round:0,key:'',roundStart:{},dealPending:false};
+var PCOLORS=['#e2553d','#2e8a62','#6a54a3','#f2b33d','#2f7fb0'];
+var AVATARS=['🐰','🦊','🐯','🐼','🦉','🐺','🐨','🦌','🐘','🦈'];
+var Players=[];
+function findP(id){ var i; for(i=0;i<Players.length;i++) if(Players[i].id===id) return Players[i]; return null; }
+function playersPub(){ return Players.map(function(p){ return {id:p.id,name:p.name,emoji:p.emoji,color:p.color,score:p.score,on:p.on}; }); }
+function localPlayersSetup(){
+  Players=[]; var i,cnt=(S.mode==='pass'?Math.max(1,S.players):1);
+  for(i=0;i<cnt;i++) Players.push({id:'L'+(i+1),name:(cnt===1&&S.name)?S.name:((S.lang==='th'?'นักสืบ ':'Detective ')+(i+1)),
+    emoji:i===0?S.avatar:AVATARS[i%AVATARS.length],color:PCOLORS[i%5],score:0,on:true});
+  Net.myId='L1'; G.turn=0;
+}
+function actorId(){ if(Net.role==='off'){ var p=Players[G.turn]; return p?p.id:'L1'; } return Net.myId; }
+function loadSave(){
+  var raw=Store.get(SAVE); if(!raw) return;
+  try{ var o=JSON.parse(raw); if(!o||typeof o!=='object') return;
+    ['lang','sfx','music','sv','mv','bot','players','mode','diff','progress','solved','miss','best','score','name','avatar'].forEach(function(k){
+      if(typeof o[k]!=='undefined'&&o[k]!==null) S[k]=o[k]; });
+    if(o.stars&&typeof o.stars==='object') S.stars=o.stars;
+  }catch(e){ showError('parse-save',e); }
+}
+function persist(){ try{ Store.set(SAVE,JSON.stringify(S)); }catch(e){} }
+
+/* ================= 7 · AUDIO ================= */
+var Sound=(function(){
+  var ctx=null,master=null,sfxG=null,mus=null,loop=null,noiseBuf=null,ready=false,step=0,pattern=[];
+  function init(){
+    if(ctx) return true;
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    try{
+      ctx=new AC();
+      master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination);
+      sfxG=ctx.createGain(); sfxG.gain.value=S.sv/100; sfxG.connect(master);
+      mus=ctx.createGain(); mus.gain.value=0; mus.connect(master);
+      var len=Math.floor(ctx.sampleRate*.5),d,i; noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate); d=noiseBuf.getChannelData(0);
+      for(i=0;i<len;i++) d[i]=Math.random()*2-1;
+      ready=true; return true;
+    }catch(e){ ctx=null; ready=false; return false; }
+  }
+  function unlock(){ try{ if(!init()) return; if(ctx.state==='suspended') ctx.resume(); }catch(e){} }
+  function tone(f,dur,type,vol,dl,dest){
+    if(!ready) return;
+    try{ var t0=ctx.currentTime+(dl||0),o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=type||'sine'; o.frequency.setValueAtTime(f,t0);
+      g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(vol||.15,t0+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+      o.connect(g); g.connect(dest||sfxG); o.start(t0); o.stop(t0+dur+.05);
+    }catch(e){}
+  }
+  function noise(dur,freq,q,vol,dl,ftype){
+    if(!ready||!noiseBuf) return;
+    try{ var t0=ctx.currentTime+(dl||0),s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      s.buffer=noiseBuf; f.type=ftype||'bandpass'; f.frequency.value=freq; f.Q.value=q||1;
+      g.gain.setValueAtTime(vol||.2,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+      s.connect(f); f.connect(g); g.connect(sfxG); s.start(t0); s.stop(t0+dur+.02);
+    }catch(e){}
+  }
+  function sfx(n){
+    if(!ready||!S.sfx) return;
+    switch(n){
+      case 'click': noise(.05,2600,.8,.16); tone(680,.06,'triangle',.05); break;
+      case 'flip': noise(.13,1700,.6,.22); break;
+      case 'stamp': tone(105,.2,'sine',.32); noise(.1,700,.7,.32,0,'lowpass'); break;
+      case 'good': [523.25,659.25,783.99,1046.5].forEach(function(f,i){ tone(f,.55,'triangle',.13,i*.09); }); noise(.35,5200,.5,.06,.32); break;
+      case 'bad': tone(311.13,.25,'square',.05,0); tone(233.08,.42,'square',.05,.14); break;
+      case 'hint': tone(1318.5,.18,'sine',.08,0); tone(1760,.26,'sine',.07,.08); break;
+      case 'join': tone(587.33,.14,'triangle',.1,0); tone(880,.2,'triangle',.09,.1); break;
+      case 'open': noise(.16,1200,.5,.15); break;
+    }
+  }
+  var PENTA=[523.25,587.33,659.25,783.99,880,1046.5,1174.66],BASS=[130.81,110,174.61,98];
+  function newPattern(){ pattern=[]; var i; for(i=0;i<16;i++) pattern.push(Math.random()<.42?PENTA[Math.floor(Math.random()*PENTA.length)]:0); }
+  function setMusicVol(){
+    if(!ready) return;
+    try{ var v=S.music?(.34*S.mv/100):0; mus.gain.cancelScheduledValues(ctx.currentTime);
+      mus.gain.setValueAtTime(mus.gain.value,ctx.currentTime); mus.gain.linearRampToValueAtTime(v,ctx.currentTime+.6); }catch(e){}
+  }
+  function startMusic(){
+    if(!S.music) return; if(!init()) return; setMusicVol(); if(loop) return;
+    newPattern(); step=0;
+    loop=setInterval(function(){
+      try{
+        if(!ctx||ctx.state!=='running'||!S.music) return;
+        var f=pattern[step%16];
+        if(f){ tone(f,.9,'triangle',.09,0,mus); tone(f*2,.4,'sine',.025,0,mus); }
+        if(step%8===0) tone(BASS[((step/8)|0)%BASS.length],1.4,'sine',.16,0,mus);
+        step++; if(step%64===0) newPattern();
+      }catch(e){}
+    },300);
+  }
+  function stopMusic(){ if(loop){ clearInterval(loop); loop=null; } setMusicVol(); }
+  function setSfxVol(){ if(sfxG){ try{ sfxG.gain.value=S.sv/100; }catch(e){} } }
+  return {unlock:unlock,sfx:sfx,startMusic:startMusic,stopMusic:stopMusic,setMusicVol:setMusicVol,setSfxVol:setSfxVol};
+})();
+
+/* ================= 8 · NETWORK (host-authoritative P2P) ================= */
+var Net={role:'off',transport:null,bc:null,room:'',myId:'L1',peers:[],dc:null,pcGuest:null,pendingPC:null};
+function netLog(m){
+  var el=$('netLog'); if(!el) return;
+  var d=document.createElement('div'); d.textContent='• '+m; el.appendChild(d); el.scrollTop=el.scrollHeight;
+  while(el.childNodes.length>40) el.removeChild(el.firstChild);
+}
+function netSend(msg){
+  try{
+    msg.from=Net.myId; msg.room=Net.room;
+    if(Net.transport==='bc'&&Net.bc){ Net.bc.postMessage(msg); return; }
+    if(Net.transport==='rtc'){
+      var s=JSON.stringify(msg);
+      if(Net.role==='host') Net.peers.forEach(function(p){ if(p.dc&&p.dc.readyState==='open'){ try{ p.dc.send(s); }catch(e){} } });
+      else if(Net.dc&&Net.dc.readyState==='open'){ try{ Net.dc.send(s); }catch(e){} }
+    }
+  }catch(e){ showError('net-send',e); }
+}
+function netStatus(txt,cls){
+  var el=$('netStatus'); if(el){ el.textContent=txt; el.className='pill '+(cls||''); }
+  var chip=$('gNetChip'); if(chip){ chip.hidden=(Net.role==='off'); setText('gNetTxt',Net.role==='host'?'HOST':'GUEST'); }
+  setText('roomShow',Net.room||'—');
+  setText('menuNet',Net.role==='off'?'':(' · '+tr('netOn').replace('{r}',Net.room)));
+}
+function isGuest(){ return Net.role==='guest'; }
+function netOnMessage(msg){
+  guard('net-msg',function(){
+    if(!msg||typeof msg!=='object') return;
+    if(Net.transport==='bc'&&msg.room&&msg.room!==Net.room) return;
+    if(msg.from===Net.myId) return;
+    var p;
+    if(Net.role==='host'){
+      switch(msg.k){
+        case 'hello':
+          p=findP(msg.from);
+          if(!p){
+            if(Players.length>=5) return;
+            Players.push({id:msg.from,name:String(msg.name||'Detective').slice(0,14),emoji:msg.emoji||'🦊',color:PCOLORS[Players.length%5],score:0,on:true});
+            G.roundStart[msg.from]=0;
+            netLog('JOIN '+msg.name); Sound.sfx('join'); toast(tr('joined').replace('{n}',msg.name));
+          }else p.on=true;
+          hostRoster(); hostSnap(); break;
+        case 'act': if(G.phase==='play'){ applyMark(msg.mk,msg.i,msg.from); renderMarks(); hostSnap(); } break;
+        case 'reset': if(G.phase==='play') hostResetMarks(); break;
+        case 'hint': if(G.phase==='play') hostHint(msg.from); break;
+        case 'check': if(G.phase==='play') hostCheck(msg.from); break;
+        case 'bye': p=findP(msg.from); if(p){ p.on=false; toast(tr('leftRoom').replace('{n}',p.name)); netLog('LEAVE '+p.name); } hostRoster(); break;
+      }
+      return;
+    }
+    if(Net.role==='guest'){
+      switch(msg.k){
+        case 'roster': Players=msg.players||[]; renderLobbyPlayers(); renderScorebar(); break;
+        case 'snap': guestSnap(msg); break;
+        case 'tick': G.secs=msg.secs; setText('gTimer',fmtTime(G.secs)); break;
+        case 'hints': G.hintObjs=msg.hints||[]; G.hints=G.hintObjs.length; renderHintList(); break;
+        case 'wrong': if(msg.payload){ Sound.sfx('bad'); G.miss=msg.payload.miss; showWrong(msg.payload); } break;
+        case 'result': guestResult(msg); break;
+        case 'toast': toast(msg.text||''); break;
+        case 'hostbye': toast(tr('hostLeft')); leaveRoom(); show('menu'); break;
+      }
+    }
+  });
+}
+function hostRoster(){ if(Net.role!=='host') return; netSend({k:'roster',players:playersPub()}); renderLobbyPlayers(); renderScorebar(); }
+function hostSnap(){
+  if(Net.role!=='host') return;
+  netSend({k:'snap',phase:G.phase,key:G.key,cs:G.cs?publicCase(G.cs):null,marks:G.marks,tf:G.tf,mo:G.markOwner,to:G.tfOwner,
+    secs:G.secs,miss:G.miss,mode:G.mode,dIdx:G.dIdx,hints:G.hintObjs,players:playersPub()});
+  renderScorebar();
+}
+function guestSnap(msg){
+  Players=msg.players||Players;
+  G.phase=msg.phase||'idle';
+  if(G.phase==='play'&&msg.cs){
+    var fresh=(G.key!==msg.key);
+    G.cs=hydrate(msg.cs); G.key=msg.key;
+    G.marks=msg.marks||[]; G.tf=msg.tf||[]; G.markOwner=msg.mo||[]; G.tfOwner=msg.to||[];
+    G.secs=msg.secs||0; G.miss=msg.miss||0; G.mode=msg.mode; G.dIdx=msg.dIdx;
+    G.hintObjs=msg.hints||[]; G.hints=G.hintObjs.length;
+    if(fresh){ G.roundStart={}; Players.forEach(function(p){ G.roundStart[p.id]=p.score; }); G.dealPending=true; closeModals(); show('game'); }
+    renderCase();
+  }else if(G.phase==='idle'&&isActive('game')){ show('lobby'); }
+  renderScorebar(); renderLobbyPlayers(); updateMPButtons();
+}
+function startBC(asHost){
+  var code=($('inRoom').value||'').trim().toUpperCase();
+  if(!code){ toast(tr('roomNeed')); return; }
+  if(typeof window.BroadcastChannel!=='function'){ toast(tr('noBC')); return; }
+  closeNet(false);
+  var ch;
+  try{ ch=new BroadcastChannel('fangfern-'+code); }catch(e){ toast(tr('noBC')); netLog('BroadcastChannel blocked: '+e.message); return; }
+  Net.transport='bc'; Net.room=code; Net.role=asHost?'host':'guest'; Net.myId=asHost?'HOST':uid(); Net.bc=ch;
+  ch.onmessage=function(ev){ netOnMessage(ev.data); };
+  Players=[{id:Net.myId,name:playerName(),emoji:S.avatar,color:PCOLORS[0],score:0,on:true}];
+  if(asHost){ G.phase='idle'; hostRoster(); netLog('HOSTING '+code); }
+  else{ netSend({k:'hello',name:playerName(),emoji:S.avatar}); netLog('JOINING '+code); }
+  netStatus((asHost?'HOST · ':'GUEST · ')+code,asHost?'fang':'fern');
+  updateMPButtons(); renderLobbyPlayers();
+  Sound.unlock(); Sound.startMusic();
+}
+var RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]};
+function b64enc(o){ try{ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }catch(e){ return ''; } }
+function b64dec(s){ try{ return JSON.parse(decodeURIComponent(escape(atob(String(s||'').trim())))); }catch(e){ return null; } }
+function waitIce(pc){
+  return new Promise(function(res){
+    if(pc.iceGatheringState==='complete'){ res(); return; }
+    var done=false,to=setTimeout(function(){ if(!done){ done=true; res(); } },3000);
+    pc.addEventListener('icegatheringstatechange',function(){ if(pc.iceGatheringState==='complete'&&!done){ done=true; clearTimeout(to); res(); } });
+  });
+}
+function hasRTC(){ return typeof window.RTCPeerConnection==='function'; }
+function rtcMakeOffer(){
+  if(!hasRTC()){ toast(tr('noRTC')); return; }
+  if(Net.role!=='host'||Net.transport!=='rtc'){
+    closeNet(false); Net.transport='rtc'; Net.role='host'; Net.myId='HOST'; Net.room='RTC'; G.phase='idle';
+    Players=[{id:'HOST',name:playerName(),emoji:S.avatar,color:PCOLORS[0],score:0,on:true}];
+    netStatus('HOST · RTC','fang'); renderLobbyPlayers(); updateMPButtons();
+  }
+  var pc=new RTCPeerConnection(RTC_CFG),dc=pc.createDataChannel('fangfern',{ordered:true});
+  dc.onopen=function(){ netLog('PEER OPEN'); toast(tr('connected')); Sound.sfx('join'); hostRoster(); hostSnap(); };
+  dc.onmessage=function(ev){ try{ netOnMessage(JSON.parse(ev.data)); }catch(e){} };
+  dc.onclose=function(){ netLog('PEER CLOSED'); };
+  pc.onconnectionstatechange=function(){ netLog('RTC '+pc.connectionState); };
+  Net.peers.push({pc:pc,dc:dc}); Net.pendingPC=pc;
+  pc.createOffer().then(function(off){ return pc.setLocalDescription(off); })
+    .then(function(){ return waitIce(pc); })
+    .then(function(){ $('outOffer').value=b64enc({t:'offer',sdp:pc.localDescription}); netLog('INVITE READY'); })
+    .catch(function(e){ showError('rtc-offer',e); });
+}
+function rtcAcceptAnswer(){
+  var o=b64dec($('inAnswer').value);
+  if(!o||o.t!=='answer'||!Net.pendingPC){ toast(tr('badCode')); return; }
+  Net.pendingPC.setRemoteDescription(new RTCSessionDescription(o.sdp))
+    .then(function(){ netLog('ANSWER ACCEPTED'); $('inAnswer').value=''; $('outOffer').value=''; Net.pendingPC=null; })
+    .catch(function(e){ toast(tr('badCode')); netLog('ERR '+e.message); });
+}
+function rtcMakeAnswer(){
+  if(!hasRTC()){ toast(tr('noRTC')); return; }
+  var o=b64dec($('inOffer').value);
+  if(!o||o.t!=='offer'){ toast(tr('badCode')); return; }
+  closeNet(false);
+  Net.transport='rtc'; Net.role='guest'; Net.myId=uid(); Net.room='RTC';
+  var pc=new RTCPeerConnection(RTC_CFG); Net.pcGuest=pc;
+  pc.ondatachannel=function(ev){
+    Net.dc=ev.channel;
+    Net.dc.onopen=function(){ netLog('CONNECTED'); toast(tr('connected')); Sound.sfx('join'); netSend({k:'hello',name:playerName(),emoji:S.avatar}); };
+    Net.dc.onmessage=function(e){ try{ netOnMessage(JSON.parse(e.data)); }catch(err){} };
+    Net.dc.onclose=function(){ netLog('DISCONNECTED'); };
+  };
+  pc.onconnectionstatechange=function(){ netLog('RTC '+pc.connectionState); };
+  Players=[{id:Net.myId,name:playerName(),emoji:S.avatar,color:PCOLORS[1],score:0,on:true}];
+  netStatus('GUEST · RTC','fern'); updateMPButtons(); renderLobbyPlayers();
+  pc.setRemoteDescription(new RTCSessionDescription(o.sdp))
+    .then(function(){ return pc.createAnswer(); })
+    .then(function(ans){ return pc.setLocalDescription(ans); })
+    .then(function(){ return waitIce(pc); })
+    .then(function(){ $('outAnswer').value=b64enc({t:'answer',sdp:pc.localDescription}); netLog('ANSWER READY'); })
+    .catch(function(e){ toast(tr('badCode')); netLog('ERR '+e.message); });
+}
+function closeNet(notify){
+  try{
+    if(notify){ if(Net.role==='host') netSend({k:'hostbye'}); else if(Net.role==='guest') netSend({k:'bye'}); }
+    if(Net.bc){ try{ Net.bc.close(); }catch(e){} Net.bc=null; }
+    Net.peers.forEach(function(p){ try{ if(p.dc) p.dc.close(); }catch(e){} try{ if(p.pc) p.pc.close(); }catch(e){} });
+    Net.peers=[];
+    if(Net.pcGuest){ try{ Net.pcGuest.close(); }catch(e){} Net.pcGuest=null; }
+    Net.dc=null; Net.pendingPC=null;
+  }catch(e){}
+}
+function leaveRoom(){
+  closeNet(true);
+  Net.role='off'; Net.transport=null; Net.room='';
+  if(G.timer){ clearInterval(G.timer); G.timer=null; }
+  G.phase='idle'; G.key='';
+  localPlayersSetup();
+  netStatus('OFFLINE',''); updateMPButtons(); renderLobbyPlayers(); renderScorebar();
+}
+function playerName(){
+  var v=(($('inName')&&$('inName').value)||'').trim();
+  if(v){ S.name=v.slice(0,14); persist(); return S.name; }
+  return S.name||(S.lang==='th'?'นักสืบ':'Detective');
+}
+
+/* ================= 9 · UI CORE ================= */
+function show(name){
+  var a=document.querySelectorAll('.screen'),i;
+  for(i=0;i<a.length;i++) a[i].classList.remove('active');
+  var el=$('screen-'+name); if(el) el.classList.add('active');
+}
+function openModal(id){ var m=$(id); if(m){ m.classList.add('show'); Sound.sfx('open'); } }
+function closeModals(){ var a=document.querySelectorAll('.modalWrap'),i; for(i=0;i<a.length;i++) a[i].classList.remove('show'); }
+var toastT=null;
+function toast(msg){
+  var el=$('toast'); if(!el||!msg) return;
+  el.textContent=msg; el.classList.add('show');
+  if(toastT) clearTimeout(toastT);
+  toastT=setTimeout(function(){ el.classList.remove('show'); },2300);
+}
+function setAll(sel,key){ var a=document.querySelectorAll(sel),i; for(i=0;i<a.length;i++) a[i].textContent=tr(key); }
+function applyLang(){
+  guard('i18n',function(){
+    var a=document.querySelectorAll('[data-i18n]'),i,k;
+    for(i=0;i<a.length;i++){ k=a[i].getAttribute('data-i18n'); if(DICT[k]) a[i].textContent=tr(k); }
+    setAll('.lblInn','innocent'); setAll('.lblCul','culprit'); setAll('.lblT','tfT'); setAll('.lblF','tfF');
+    setAll('.stG','stampG'); setAll('.stC','stampC');
+    document.documentElement.lang=S.lang;
+    renderRules(); renderSettings(); renderMenu(); buildCampaign(); updateMPButtons(); netStatus($('netStatus').textContent,$('netStatus').className.replace('pill','').trim());
+    if(G.cs) renderCase();
+  });
+}
+function renderMenu(){
+  setText('statSolved',S.solved); setText('statBest',S.best?fmtTime(S.best):'—'); setText('statMiss',S.miss); setText('statScore',S.score);
+  var d=document.querySelectorAll('[data-diff]'),i;
+  for(i=0;i<d.length;i++) d[i].classList.toggle('sel',d[i].getAttribute('data-diff')===S.diff);
+  setText('modeLine',S.lang==='th'?('โหมดเครื่องนี้: '+(S.mode==='pass'?('ผลัดกันเล่น '+S.players+' คน'):'เดี่ยว')):('Local mode: '+(S.mode==='pass'?('Pass & Play × '+S.players):'Solo')));
+  setText('storeLine',Store.ok()?'':(' · '+tr('memOnly')));
+  var st=0,k; for(k in S.stars){ if(Object.prototype.hasOwnProperty.call(S.stars,k)) st+=S.stars[k]; }
+  setText('starTotal',st);
+}
+function renderSettings(){
+  var a=document.querySelectorAll('[data-set]'),i,el;
+  for(i=0;i<a.length;i++){ el=a[i]; el.classList.toggle('on',String(S[el.getAttribute('data-set')])===el.getAttribute('data-val')); }
+  if($('rngSfx')) $('rngSfx').value=S.sv;
+  if($('rngMus')) $('rngMus').value=S.mv;
+  if($('hintBtn')) $('hintBtn').disabled=!S.bot;
+}
+function renderRules(){
+  var box=$('rulesBody'); if(!box) return; box.textContent='';
+  var th=(S.lang==='th');
+  var items=th?[
+    'เกิดเหตุในหุบเขากระดาษพับ! ผู้ต้องสงสัยเป็นสัตว์ 3–7 ตัว แต่ละตัวให้คำให้การหนึ่งประโยค',
+    'แฟ้มคดีบอกชัดเจน: มีคนร้ายกี่ตัว คำให้การจริงกี่ข้อ และโกหกกี่ข้อ',
+    'ตัวที่พูดจริง คำให้การต้องเป็นจริง ตัวที่โกหก คำให้การต้องเป็นเท็จ — ไม่เกี่ยวกับว่าเป็นคนร้ายหรือไม่',
+    'คำให้การอ้างถึงกันได้ เช่น “หมีกำลังโกหก”, “สัตว์กินเนื้อเป็นคนทำ!”, “ถ้าจิ้งจอกบริสุทธิ์ แล้วกวางเป็นคนร้าย”',
+    'กด ✓ / ⛓ เพื่อประทับตราพ้นผิด/คนร้าย และกด จริง/เท็จ เพื่อจดว่าคำให้การจริงหรือเท็จ',
+    'ทุกคดีมีคำตอบเดียวเท่านั้น — ถูกพิสูจน์ด้วยเครื่องแก้ตรรกะก่อนแจก ไม่ต้องเดา',
+    'ผลัดกันเล่น: กด “ส่งต่อ” เพื่อเปลี่ยนตานักสืบบนเครื่องเดียว / P2P: เครื่องโฮสต์รันเอนจิ้นและตัดสินทั้งหมด',
+    'คะแนนรายคน: ชี้คนร้ายถูก +10 ผิด −6 · ประทับพ้นผิดถูก +6 ผิด −4 · จริง/เท็จถูก +4 ผิด −3 · กดตัดสินถูก +20 ผิด −3 · คำใบ้ −5 · โบนัสเวลาให้ทุกคน'
+  ]:[
+    'Trouble in Paperfold Vale! 3–7 animal suspects each give exactly one statement.',
+    'The case file states how many culprits exist and how many statements are true / false.',
+    'A truthful suspect\u2019s statement is true; a liar\u2019s is false — independent of guilt.',
+    'Statements reference each other: "Bear is lying", "A carnivore did it!", "If Fox is innocent, then Deer is guilty".',
+    'Tap ✓ / ⛓ to stamp Cleared / Guilty, and True / Lie to note whether a statement holds.',
+    'Every case has exactly ONE solution — proven by a solver before it is dealt. No guessing.',
+    'Pass & Play: tap Pass to hand over the turn. P2P: the host runs the engine and judges everything.',
+    'Per-player score: correct culprit +10 (wrong −6), correct cleared +6 (−4), True/Lie +4 (−3), correct check +20 (wrong −3), hint −5, plus a shared time bonus.'
+  ];
+  var ul=document.createElement('ul'),i,li;
+  for(i=0;i<items.length;i++){ li=document.createElement('li'); li.textContent=items[i]; ul.appendChild(li); }
+  box.appendChild(ul);
+}
+
+/* ---------- campaign ---------- */
+var DOSSIERS=12,CASES_PER=5;
+function buildCampaign(){
+  var wrap=$('dossiers'); if(!wrap) return; wrap.textContent='';
+  var tones=['fang','fern','sun','plum'],d,c,card,head,num,tt,ttl,sub,cases,btn,idx,cfg,lab,stars,sv,ch;
+  for(d=1;d<=DOSSIERS;d++){
+    ch=CHAPTERS[d-1]; cfg=dossierCfg(d);
+    card=document.createElement('div'); card.className='chapter paper t-'+tones[(d-1)%4];
+    if((d-1)*CASES_PER>S.progress) card.classList.add('lockedCh');
+    head=document.createElement('div'); head.className='chHead';
+    num=document.createElement('span'); num.className='chNum'; num.textContent=(d<10?'0':'')+d;
+    tt=document.createElement('div');
+    ttl=document.createElement('div'); ttl.className='chTitle'; ttl.textContent=S.lang==='th'?ch.th:ch.en;
+    tt.appendChild(ttl); head.appendChild(num); head.appendChild(tt);
+    sub=document.createElement('div'); sub.className='small';
+    sub.textContent=S.lang==='th'?('ผู้ต้องสงสัย '+cfg.nMin+'–'+cfg.nMax+' • คนร้าย '+cfg.kMin+'–'+cfg.kMax):(cfg.nMin+'–'+cfg.nMax+' suspects • '+cfg.kMin+'–'+cfg.kMax+' culprit(s)');
+    cases=document.createElement('div'); cases.className='cases';
+    for(c=1;c<=CASES_PER;c++){
+      idx=(d-1)*CASES_PER+(c-1);
+      btn=document.createElement('button'); btn.type='button'; btn.className='caseBtn'; btn.setAttribute('data-idx',String(idx));
+      lab=document.createElement('span'); lab.textContent=String(c);
+      stars=document.createElement('span'); stars.className='st'; sv=S.stars[idx]||0; stars.textContent=sv?'★★★'.slice(0,sv):'';
+      btn.appendChild(lab); btn.appendChild(stars);
+      if(idx>S.progress) btn.classList.add('locked');
+      if(typeof S.stars[idx]!=='undefined') btn.classList.add('done');
+      cases.appendChild(btn);
+    }
+    card.appendChild(head); card.appendChild(sub); card.appendChild(cases); wrap.appendChild(card);
+  }
+}
+
+/* ---------- lobby ---------- */
+function buildAvatarSeg(){
+  var seg=$('avatarSeg'); if(!seg) return; seg.textContent='';
+  AVATARS.forEach(function(a){ var b=document.createElement('button'); b.type='button'; b.textContent=a; b.setAttribute('data-av',a);
+    if(a===S.avatar) b.classList.add('on'); seg.appendChild(b); });
+}
+function renderLobbyPlayers(){
+  var box=$('lobbyPlayers'); if(!box) return; box.textContent='';
+  Players.forEach(function(p){
+    var s=document.createElement('div'); s.className='standee'+(p.on?'':' off');
+    var f=document.createElement('div'); f.className='face'; f.textContent=p.emoji||'🦊'; f.style.setProperty('--c',p.color);
+    var n=document.createElement('div'); n.className='nm'; n.textContent=p.name+(p.id===Net.myId&&Players.length>1?' ('+tr('you')+')':'');
+    var sc=document.createElement('div'); sc.className='sc'; sc.textContent='💎 '+p.score;
+    s.appendChild(f); s.appendChild(n); s.appendChild(sc); box.appendChild(s);
+  });
+  setText('plCount',Players.length);
+}
+function updateMPButtons(){
+  var b=$('mpStartBtn'); if(!b) return;
+  if(Net.role==='host'){ b.disabled=false; b.textContent=tr('lStart'); }
+  else if(Net.role==='guest'){ var can=(G.phase==='play'&&!!G.cs); b.disabled=!can; b.textContent=can?tr('lRejoin'):tr('lWait'); }
+  else { b.disabled=true; b.textContent=tr('lStart'); }
+  var hp=$('rtcHostPane'),gp=$('rtcGuestPane');
+  if($('rtcHostBtn')&&hp) $('rtcHostBtn').classList.toggle('on',!hp.hidden);
+  if($('rtcGuestBtn')&&gp) $('rtcGuestBtn').classList.toggle('on',!gp.hidden);
+}
+
+/* ---------- game render ---------- */
+function diffLabel(d){ var m={easy:'dEasy',medium:'dMed',hard:'dHard',expert:'dExp'}; return m[d]?tr(m[d]):d; }
+function renderCase(){
+  guard('render-case',function(){
+    var cs=G.cs; if(!cs) return;
+    var board=$('board'),i,a,card,dt;
+    board.setAttribute('data-n',String(cs.n));
+    setText('gCaseName',cs.label);
+    setText('gCaseSub',S.lang==='th'?('ผู้ต้องสงสัย '+cs.n+' ตัว • ระดับ'+diffLabel(cs.diff)):(cs.n+' suspects • '+diffLabel(cs.diff)));
+    var cr=CRIMES[cs.crimeIdx%CRIMES.length]; setText('gBrief',S.lang==='th'?cr.th:cr.en);
+    setText('gK',cs.K); setText('gT',cs.T); setText('gL',cs.L); setText('gMarksNeed',cs.K); setText('gTimer',fmtTime(G.secs));
+    for(i=0;i<7;i++){
+      card=$('card'+i);
+      if(i>=cs.n){ card.hidden=true; continue; }
+      a=cs.cast[i]; card.hidden=false; card.className='card '+a.d;
+      setText('p'+i,a.e); setText('nm'+i,S.lang==='th'?a.th:a.en);
+      dt=$('dt'+i); dt.textContent=tr(a.d); dt.className='diet '+a.d;
+      setText('jb'+i,S.lang==='th'?a.job.th:a.job.en);
+      setText('st'+i,'\u201C'+sentence(cs.stmts[i],cs.cast,i,S.lang)+'\u201D');
+    }
+    if(G.dealPending){
+      G.dealPending=false; void board.offsetWidth;
+      for(i=0;i<cs.n;i++){ card=$('card'+i); card.style.animationDelay=(i*70)+'ms'; card.classList.add('deal'); }
+      Sound.sfx('flip');
+    }
+    var showPass=(Net.role==='off'&&S.mode==='pass'&&Players.length>1);
+    $('passBtn').hidden=!showPass; $('gTurnChip').hidden=!showPass;
+    if(showPass&&Players[G.turn]) setText('gTurn',Players[G.turn].emoji+' '+Players[G.turn].name);
+    $('hintBtn').disabled=!S.bot;
+    netStatus($('netStatus').textContent,$('netStatus').className.replace('pill','').trim());
+    renderMarks(); renderScorebar();
+  });
+}
+function renderMarks(){
+  var cs=G.cs; if(!cs) return;
+  var i,c,n=0,ow,p,bt,bf;
+  for(i=0;i<cs.n;i++){
+    c=$('card'+i); if(!c) continue;
+    c.classList.toggle('mark-culprit',G.marks[i]===1);
+    c.classList.toggle('mark-innocent',G.marks[i]===2);
+    bt=c.querySelector('.tfb.t'); bf=c.querySelector('.tfb.f');
+    if(bt) bt.classList.toggle('on',G.tf[i]===1);
+    if(bf) bf.classList.toggle('on',G.tf[i]===2);
+    ow=$('ow'+i);
+    if(ow){ p=G.marks[i]?findP(G.markOwner[i]):null;
+      if(p&&Players.length>1){ ow.textContent=p.emoji; ow.style.setProperty('--c',p.color); ow.classList.add('show'); } else ow.classList.remove('show'); }
+    if(G.marks[i]===1) n++;
+  }
+  setText('gMarks',n);
+  var chip=$('gMarkChip'); if(chip) chip.className='token '+(n===cs.K?'ok':'ink');
+}
+function renderScorebar(){
+  var bar=$('scorebar'); if(!bar) return;
+  bar.hidden=(Players.length<2);
+  var i,el,p;
+  for(i=0;i<5;i++){
+    el=$('pl'+i); if(!el) continue; p=Players[i];
+    if(!p){ el.hidden=true; continue; }
+    el.hidden=false;
+    el.querySelector('.av').textContent=p.emoji; el.querySelector('.av').style.setProperty('--c',p.color);
+    el.querySelector('.pn').textContent=p.name; el.querySelector('.sc').textContent='💎 '+p.score;
+    el.classList.toggle('turn',Net.role==='off'?(i===G.turn):(p.id===Net.myId));
+    el.classList.toggle('off',!p.on);
+  }
+}
+
+/* ================= 10 · GAMEPLAY ================= */
+function startCase(cs,mode,dIdx){
+  if(Net.role==='off'&&Players.length===0) localPlayersSetup();
+  G.cs=cs; G.mode=mode; G.dIdx=(typeof dIdx==='number'?dIdx:-1);
+  G.marks=[]; G.tf=[]; G.markOwner=[]; G.tfOwner=[];
+  G.hints=0; G.miss=0; G.hintObjs=[]; G.scored=false; G.secs=0; G.phase='play';
+  G.round++; G.key=cs.label+'#'+cs.seed+'#'+G.round; G.turn=0; G.dealPending=true;
+  G.roundStart={}; Players.forEach(function(p){ G.roundStart[p.id]=p.score; });
+  var i; for(i=0;i<cs.n;i++){ G.marks.push(0); G.tf.push(0); G.markOwner.push(null); G.tfOwner.push(null); }
+  if(G.timer) clearInterval(G.timer);
+  G.timer=setInterval(function(){
+    G.secs++; setText('gTimer',fmtTime(G.secs));
+    if(Net.role==='host'&&G.secs%2===0) netSend({k:'tick',secs:G.secs});
+  },1000);
+  closeModals(); show('game'); renderCase();
+  if(S.music) Sound.startMusic();
+  if(Net.role==='host') hostSnap();
+}
+function applyMark(mk,i,pid){
+  if(!G.cs||isNaN(i)||i<0||i>=G.cs.n) return;
+  if(mk==='cul'){ G.marks[i]=(G.marks[i]===1?0:1); G.markOwner[i]=G.marks[i]?pid:null; }
+  else if(mk==='inn'){ G.marks[i]=(G.marks[i]===2?0:2); G.markOwner[i]=G.marks[i]?pid:null; }
+  else if(mk==='tfT'){ G.tf[i]=(G.tf[i]===1?0:1); G.tfOwner[i]=G.tf[i]?pid:null; }
+  else if(mk==='tfF'){ G.tf[i]=(G.tf[i]===2?0:2); G.tfOwner[i]=G.tf[i]?pid:null; }
+}
+function doMark(mk,i){
+  if(!G.cs||G.phase!=='play') return;
+  Sound.sfx((mk==='cul'||mk==='inn')?'stamp':'click');
+  if(isGuest()){ netSend({k:'act',mk:mk,i:i}); return; }
+  applyMark(mk,i,actorId()); renderMarks();
+  if(Net.role==='host') hostSnap();
+}
+function hostResetMarks(){
+  if(!G.cs) return;
+  var i; for(i=0;i<G.cs.n;i++){ G.marks[i]=0; G.tf[i]=0; G.markOwner[i]=null; G.tfOwner[i]=null; }
+  renderMarks(); Sound.sfx('flip'); if(Net.role==='host') hostSnap();
+}
+function culpritMask(){ var m=0,i; for(i=0;i<G.cs.n;i++) if(G.marks[i]===1) m|=(1<<i); return m; }
+
+/* ---------- hints ---------- */
+function contradictionPair(cs){
+  var i,j,both,none;
+  for(i=0;i<cs.n;i++) for(j=i+1;j<cs.n;j++){
+    both=cs.models.filter(function(m){ return ((m.tm>>i)&1)&&((m.tm>>j)&1); });
+    if(!both.length) return {i:i,j:j,kind:'bothTrue'};
+    none=cs.models.filter(function(m){ return !((m.tm>>i)&1)&&!((m.tm>>j)&1); });
+    if(!none.length) return {i:i,j:j,kind:'bothFalse'};
+  }
+  return null;
+}
+function mostReferenced(cs){
+  var cnt=[],i; for(i=0;i<cs.n;i++) cnt.push(0);
+  function walk(nd){ if(!nd) return; if(typeof nd.i==='number') cnt[nd.i]++; if(nd.list) nd.list.forEach(function(x){ cnt[x]++; }); if(nd.a) walk(nd.a); if(nd.b) walk(nd.b); }
+  cs.stmts.forEach(walk);
+  var best=0; for(i=1;i<cs.n;i++) if(cnt[i]>cnt[best]) best=i;
+  return best;
+}
+function makeHintObj(k){
+  var cs=G.cs,p,r,inn=[],i;
+  if(!cs||!cs.sol) return {k:9};
+  if(k===0) return {k:0,T:cs.T,L:cs.L};
+  if(k===1){ p=contradictionPair(cs); if(p) return {k:1,kind:p.kind,i:p.i,j:p.j}; return {k:11,i:mostReferenced(cs)}; }
+  if(k===2){ r=mostReferenced(cs); return {k:2,i:r,tru:((cs.sol.tm>>r)&1)===1}; }
+  if(k===3){ for(i=0;i<cs.n;i++) if(!((cs.sol.cm>>i)&1)) inn.push(i); if(inn.length) return {k:3,i:inn[(G.secs+inn.length)%inn.length]}; }
+  return {k:9};
+}
+function hintText(h){
+  var cs=G.cs,th=(S.lang==='th'); if(!cs) return '';
+  function N(i){ return aName(cs.cast,i,S.lang); }
+  switch(h.k){
+    case 0: return th?('เริ่มจากข้อบังคับ: คำให้การจริง '+h.T+' ข้อ และโกหก '+h.L+' ข้อพอดี ลองสมมติว่าใครสักตัวพูดจริง แล้วไล่ผลที่ตามมาจนสุดทาง'):('Anchor on the constraint: exactly '+h.T+' true and '+h.L+' false. Assume one suspect is truthful and chase every consequence.');
+    case 1: return h.kind==='bothTrue'?(th?(N(h.i)+' กับ '+N(h.j)+' พูดจริงพร้อมกันไม่ได้ — อย่างน้อยหนึ่งตัวโกหก'):(N(h.i)+' and '+N(h.j)+' cannot both be truthful — at least one is lying.'))
+                                      :(th?(N(h.i)+' กับ '+N(h.j)+' โกหกพร้อมกันไม่ได้ — อย่างน้อยหนึ่งตัวพูดจริง'):(N(h.i)+' and '+N(h.j)+' cannot both be lying — at least one tells the truth.'));
+    case 11: return th?('คำให้การของ '+N(h.i)+' ถูกอ้างถึงมากที่สุด ลองไขข้อนี้ก่อน'):(N(h.i)+'\u2019s statement is referenced the most — resolve it first.');
+    case 2: return th?('เบาะแสหนัก: '+N(h.i)+(h.tru?' พูดความจริง':' กำลังโกหก')+' (ยังไม่บอกว่าใครเป็นคนร้าย)'):('Strong clue: '+N(h.i)+' is '+(h.tru?'telling the truth':'lying')+' — that still doesn\u2019t name the culprit.');
+    case 3: return th?('ตัดออกได้เลย: '+N(h.i)+' ไม่ใช่คนร้าย'):('You can rule out '+N(h.i)+' — not a culprit.');
+  }
+  return tr('hintNoMore');
+}
+function renderHintList(){
+  var box=$('hintList'); if(!box) return; box.textContent='';
+  var i,d,b;
+  for(i=0;i<G.hintObjs.length;i++){
+    d=document.createElement('div'); d.className='hintBox';
+    b=document.createElement('b'); b.textContent='#'+(i+1)+' ';
+    d.appendChild(b); d.appendChild(document.createTextNode(hintText(G.hintObjs[i]))); box.appendChild(d);
+  }
+  if(!G.hintObjs.length){ d=document.createElement('div'); d.className='hintBox'; d.textContent=S.lang==='th'?'กำลังพับคำใบ้…':'Folding a hint…'; box.appendChild(d); }
+}
+function hostHint(reqId){
+  if(!G.cs||G.phase!=='play') return;
+  if(G.hintObjs.length>=4){ toast(tr('hintNoMore')); if(Net.role==='host'&&reqId!==Net.myId) netSend({k:'toast',text:tr('hintNoMore')}); return; }
+  G.hintObjs.push(makeHintObj(G.hintObjs.length)); G.hints=G.hintObjs.length;
+  var p=findP(reqId); if(p) p.score-=5;
+  Sound.sfx('hint'); renderHintList(); renderScorebar();
+  if(Net.role==='host'){ netSend({k:'hints',hints:G.hintObjs}); hostRoster(); }
+}
+function requestHint(){
+  if(!G.cs) return;
+  if(!S.bot){ toast(tr('botOff')); return; }
+  if(isGuest()){ if(!G.hintObjs.length) netSend({k:'hint'}); renderHintList(); openModal('modal-hint'); return; }
+  if(!G.hintObjs.length) hostHint(actorId());
+  renderHintList(); openModal('modal-hint');
+}
+
+/* ---------- check & result ---------- */
+function hostCheck(byId){
+  var cs=G.cs; if(!cs||!cs.sol||G.phase!=='play') return;
+  var mask=culpritMask(),msg;
+  if(popcount(mask)!==cs.K){
+    msg=tr('needMarks').replace('{n}',String(cs.K)); toast(msg); Sound.sfx('bad');
+    if(Net.role==='host') netSend({k:'toast',text:msg}); return;
+  }
+  if(mask===cs.sol.cm){ Sound.sfx('good'); finish(true,byId); return; }
+  G.miss++; S.miss++; persist(); Sound.sfx('bad');
+  var pl=findP(byId); if(pl) pl.score-=3;
+  var payload=buildWrongPayload(mask);
+  showWrong(payload);
+  if(Net.role==='host'){ netSend({k:'wrong',payload:payload}); hostRoster(); hostSnap(); }
+  renderScorebar();
+}
+function buildWrongPayload(mask){
+  var cs=G.cs,ms=cs.models.filter(function(m){ return m.cm===mask; }),bad=[],j;
+  if(ms.length===1){ for(j=0;j<cs.n;j++){ if(G.tf[j]!==0&&((G.tf[j]===1)!==(((ms[0].tm>>j)&1)===1))) bad.push(j); } }
+  return {mask:mask,trues:ms.map(function(m){ return m.trues; }),bad:bad,miss:G.miss,T:cs.T};
+}
+function showWrong(p){
+  var cs=G.cs,th=(S.lang==='th'),names=[],i; if(!cs) return;
+  setText('wrongTitle',tr('wrongT'));
+  var box=$('wrongBody'); box.textContent='';
+  for(i=0;i<cs.n;i++) if((p.mask>>i)&1) names.push(aName(cs.cast,i,S.lang));
+  var d1=document.createElement('div'); d1.className='warnBox';
+  if(!p.trues.length) d1.textContent=th?('ถ้าคนร้ายคือ '+names.join(' และ ')+' คำให้การจะขัดแย้งกันเอง — ไม่มีทางแจกจริง/เท็จให้ลงตัวได้เลย'):('If '+names.join(' & ')+' were guilty, the statements contradict themselves — no consistent true/false assignment exists.');
+  else d1.textContent=th?('ถ้าคนร้ายคือ '+names.join(' และ ')+' จะมีคำให้การจริง '+p.trues.join(' หรือ ')+' ข้อ แต่แฟ้มคดีระบุว่าต้องจริงพอดี '+p.T+' ข้อ'):('If '+names.join(' & ')+' were guilty, there would be '+p.trues.join(' or ')+' true statement(s) — but the file says exactly '+p.T+'.');
+  box.appendChild(d1);
+  if(p.bad&&p.bad.length){
+    var d2=document.createElement('div'); d2.className='hintBox';
+    var bn=p.bad.map(function(x){ return aName(cs.cast,x,S.lang); }).join(', ');
+    d2.textContent=th?('อีกจุด: ภายใต้สมมติฐานนี้ เครื่องหมาย จริง/เท็จ ของ '+bn+' จะกลับด้าน'):('Also: under that assumption, your True/Lie marks for '+bn+' would flip.');
+    box.appendChild(d2);
+  }
+  var d3=document.createElement('div'); d3.className='small'; d3.textContent=th?('พลาดในคดีนี้: '+p.miss+' ครั้ง'):('Mistakes this case: '+p.miss); box.appendChild(d3);
+  $('revealBtn').style.display=isGuest()?'none':'';
+  openModal('modal-wrong');
+}
+function myRoundGain(){
+  var g=0; Players.forEach(function(p){ if(Net.role==='off'||p.id===Net.myId) g+=p.score-(G.roundStart[p.id]||0); }); return g;
+}
+function scoreRound(solved,byId){
+  if(G.scored) return; G.scored=true;
+  var cs=G.cs,i,p,guilty,correct;
+  for(i=0;i<cs.n;i++){
+    guilty=((cs.sol.cm>>i)&1)===1;
+    if(G.marks[i]!==0){ p=findP(G.markOwner[i]||byId); if(p){ if(G.marks[i]===1) p.score+=(guilty?10:-6); else p.score+=(guilty?-4:6); } }
+    if(G.tf[i]!==0){ p=findP(G.tfOwner[i]||byId); correct=((G.tf[i]===1)===(((cs.sol.tm>>i)&1)===1)); if(p) p.score+=(correct?4:-3); }
+  }
+  if(solved){
+    p=findP(byId); if(p) p.score+=20;
+    var bonus=Math.max(0,Math.round((cs.target-G.secs)/6));
+    Players.forEach(function(q){ if(q.on) q.score+=bonus; });
+    S.score+=Math.max(0,myRoundGain());
+  }
+  persist();
+}
+function calcStars(solved){
+  if(!solved) return 0;
+  var s=3; if(G.hints>0) s--; if(G.hints>=3) s--; if(G.miss>0) s--; if(G.secs>G.cs.target) s--;
+  return Math.max(1,Math.min(3,s));
+}
+function finish(solved,byId){
+  if(G.timer){ clearInterval(G.timer); G.timer=null; }
+  var cs=G.cs; if(!cs) return;
+  G.phase='result';
+  var stars=calcStars(solved);
+  if(solved){
+    S.solved++; if(S.best===null||G.secs<S.best) S.best=G.secs;
+    if(G.mode==='campaign'&&G.dIdx>=0){
+      if(!S.stars[G.dIdx]||S.stars[G.dIdx]<stars) S.stars[G.dIdx]=stars;
+      if(G.dIdx>=S.progress) S.progress=Math.min(DOSSIERS*CASES_PER-1,G.dIdx+1);
+    }
+  }
+  scoreRound(solved,byId||actorId());
+  persist();
+  if(Net.role==='host') netSend({k:'result',solved:solved,stars:stars,sol:cs.sol,models:cs.models,secs:G.secs,miss:G.miss,hints:G.hints,players:playersPub()});
+  paintResult(solved,stars);
+}
+function guestResult(msg){
+  if(G.timer){ clearInterval(G.timer); G.timer=null; }
+  G.phase='result';
+  if(G.cs){ G.cs.sol=msg.sol; G.cs.models=msg.models||[]; }
+  G.secs=msg.secs; G.miss=msg.miss; G.hints=msg.hints; Players=msg.players||Players;
+  if(msg.solved){ S.solved++; S.score+=Math.max(0,myRoundGain()); persist(); }
+  Sound.sfx(msg.solved?'good':'bad');
+  paintResult(msg.solved,msg.stars||0);
+}
+function paintResult(solved,stars){
+  guard('result',function(){
+    var bn=$('resBanner'); bn.classList.toggle('lose',!solved);
+    bn.style.animation='none'; void bn.offsetWidth; bn.style.animation='';
+    setText('resIcon',solved?'🏆':'🕯️'); setText('resTitle',solved?tr('solved'):tr('failed'));
+    var i,st; for(i=0;i<3;i++){ st=$('star'+i); st.classList.remove('on'); void st.offsetWidth; if(i<stars) st.classList.add('on'); }
+    setText('resTime',fmtTime(G.secs)); setText('resMiss',G.miss); setText('resHints',G.hints);
+    var g=myRoundGain(); setText('resScore',(g>0?'+':'')+g);
+    renderRank(); renderChain();
+    closeModals(); show('result'); renderMenu(); buildCampaign(); updateMPButtons();
+    if(solved) guard('confetti',confetti);
+  });
+}
+function confetti(){
+  var c=$('confetti'); if(!c) return; c.textContent='';
+  var cols=['#e2553d','#2e8a62','#f2b33d','#6a54a3','#fffaf0','#9fcfdc'],i,d;
+  for(i=0;i<46;i++){
+    d=document.createElement('div'); d.className='cf';
+    d.style.left=(Math.random()*100)+'%'; d.style.background=cols[i%cols.length];
+    d.style.animationDuration=(2.2+Math.random()*2.4)+'s'; d.style.animationDelay=(Math.random()*.8)+'s';
+    d.style.width=(6+Math.random()*7)+'px'; c.appendChild(d);
+  }
+  setTimeout(function(){ if(c) c.textContent=''; },6000);
+}
+function renderRank(){
+  var pan=$('rankPanel'),list=$('rankList'),grid=$('resGrid');
+  if(Players.length<2){ pan.hidden=true; grid.classList.add('solo'); return; }
+  pan.hidden=false; grid.classList.remove('solo'); list.textContent='';
+  Players.slice().sort(function(a,b){ return b.score-a.score; }).forEach(function(p,i){
+    var r=document.createElement('div'); r.className='rrow'+(i===0?' first':'');
+    var pos=document.createElement('span'); pos.className='pos'; pos.textContent=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':'#'+(i+1)));
+    var av=document.createElement('span'); av.textContent=p.emoji||'🦊';
+    var nm=document.createElement('span'); nm.className='pn'; nm.textContent=p.name; nm.style.color=p.color;
+    var d=p.score-(G.roundStart[p.id]||0);
+    var sc=document.createElement('span'); sc.className='sc'; sc.textContent=p.score+' 💎 ('+(d>=0?'+':'')+d+')';
+    r.appendChild(pos); r.appendChild(av); r.appendChild(nm); r.appendChild(sc); list.appendChild(r);
+  });
+}
+function factsFor(nd,cs,cul,tru,out){
+  var th=(S.lang==='th'),i,c;
+  switch(nd.t){
+    case 'culprit': case 'innocent': out.push(aName(cs.cast,nd.i,S.lang)+' = '+(cul[nd.i]?(th?'คนร้าย':'guilty'):(th?'บริสุทธิ์':'innocent'))); break;
+    case 'truth': case 'lie': out.push(aName(cs.cast,nd.i,S.lang)+' = '+(tru[nd.i]?(th?'พูดจริง':'truthful'):(th?'โกหก':'lying'))); break;
+    case 'dietDidIt': case 'noDietCulprit': case 'allCulpritsDiet':
+      c=[]; for(i=0;i<cs.n;i++) if(cul[i]) c.push(aName(cs.cast,i,S.lang)+' ('+dietWord(cs.cast[i].d,S.lang)+')');
+      out.push((th?'คนร้ายจริง: ':'actual culprits: ')+c.join(', ')); break;
+    case 'countLiars': c=0; for(i=0;i<cs.n;i++) if(!tru[i]) c++; out.push((th?'คนโกหกทั้งหมด = ':'total liars = ')+c); break;
+    case 'groupCulpritCount': c=0; for(i=0;i<nd.list.length;i++) if(cul[nd.list[i]]) c++; out.push((th?'คนร้ายในกลุ่มนั้น = ':'guilty in that group = ')+c); break;
+    case 'groupLiarCount': c=0; for(i=0;i<nd.list.length;i++) if(!tru[nd.list[i]]) c++; out.push((th?'คนโกหกในกลุ่มนั้น = ':'liars in that group = ')+c); break;
+    case 'and': case 'or': case 'if': case 'xor': factsFor(nd.a,cs,cul,tru,out); factsFor(nd.b,cs,cul,tru,out); break;
+    case 'not': factsFor(nd.a,cs,cul,tru,out); break;
+  }
+  return out;
+}
+function addStep(list,key,cls,text){
+  var row=document.createElement('div'); row.className='step';
+  var k=document.createElement('span'); k.className='k '+(cls||''); k.textContent=key;
+  var v=document.createElement('span'); v.textContent=text;
+  row.appendChild(k); row.appendChild(v); list.appendChild(row);
+}
+function renderChain(){
+  guard('chain',function(){
+    var cs=G.cs,list=$('chainList'),th=(S.lang==='th'); if(!list) return; list.textContent='';
+    if(!cs||!cs.sol){ addStep(list,'…','',th?'ไม่มีข้อมูลเฉลย':'No solution data'); return; }
+    var cul=maskArr(cs.sol.cm,cs.n),tru=maskArr(cs.sol.tm,cs.n),i,names=[],facts,m,z,nm,ms,txt,shown=0;
+    addStep(list,'1','n',th?('แฟ้มคดี: ผู้ต้องสงสัย '+cs.n+' ตัว, คนร้าย '+cs.K+' ตัว, คำจริง '+cs.T+' ข้อ, โกหก '+cs.L+' ข้อ'):('Case file: '+cs.n+' suspects, '+cs.K+' culprit(s), '+cs.T+' true and '+cs.L+' false statement(s).'));
+    for(i=0;i<cs.n;i++) if(cul[i]) names.push(aName(cs.cast,i,S.lang));
+    addStep(list,'2','g',th?('คนร้ายคือ: '+names.join(' และ ')):('The culprit(s): '+names.join(' & ')));
+    for(i=0;i<cs.n;i++){
+      facts=factsFor(cs.stmts[i],cs,cul,tru,[]);
+      addStep(list,tru[i]?'✓':'✗',tru[i]?'t':'f',aName(cs.cast,i,S.lang)+' — '+(tru[i]?(th?'พูดจริง':'TRUE'):(th?'โกหก':'LIE'))+': \u201C'+sentence(cs.stmts[i],cs.cast,i,S.lang)+'\u201D'+(facts.length?((th?' เพราะ ':' because ')+facts.join('; ')):''));
+    }
+    var h4=document.createElement('h4'); h4.style.marginTop='.8em'; h4.textContent=th?'ทำไมคำตอบอื่นเป็นไปไม่ได้':'Why no other answer works'; list.appendChild(h4);
+    for(m=0;m<(1<<cs.n)&&shown<10;m++){
+      if(popcount(m)!==cs.K||m===cs.sol.cm) continue;
+      nm=[]; for(z=0;z<cs.n;z++) if((m>>z)&1) nm.push(aName(cs.cast,z,S.lang));
+      ms=(cs.models||[]).filter(function(x){ return x.cm===m; });
+      if(!ms.length) txt=th?'ขัดแย้งในตัวเอง — แจกจริง/เท็จไม่ลงตัว':'self-contradictory — no consistent assignment';
+      else txt=th?('จะได้คำจริง '+ms.map(function(x){ return x.trues; }).join('/')+' ข้อ (ต้องได้ '+cs.T+')'):('would give '+ms.map(function(x){ return x.trues; }).join('/')+' true, not '+cs.T);
+      addStep(list,'✗','f',(th?'ถ้า ':'If ')+nm.join(' & ')+': '+txt); shown++;
+    }
+  });
+}
+
+/* ================= 11 · LAUNCHERS ================= */
+function newOpenCase(){
+  if(isGuest()){ toast(tr('hostOnly')); return; }
+  var seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0,cfg=DIFFS[S.diff]||DIFFS.easy;
+  var label=(S.lang==='th'?'คดีด่วน #':'QUICK CASE #')+String(seed%9000+1000);
+  var cs=buildCase(seed,cfg,S.diff,label)||buildCase((seed+7)>>>0,DIFFS.easy,'easy',label);
+  if(!cs){ cs=fallbackCase(label); toast(tr('genFail')); }
+  startCase(cs,'open',-1);
+}
+function startCampaignCase(idx){
+  if(isGuest()){ toast(tr('hostOnly')); return; }
+  var d=Math.floor(idx/CASES_PER)+1,c=(idx%CASES_PER)+1,cfg=dossierCfg(d);
+  var diff=d<=3?'easy':(d<=6?'medium':(d<=9?'hard':'expert'));
+  var seed=(1000003+d*7919+c*104729)>>>0,ch=CHAPTERS[d-1];
+  var label=(S.lang==='th'?('บทที่ '+d+'.'+c+' · '+ch.th):('Ch.'+d+'.'+c+' · '+ch.en));
+  var cs=null,t=0;
+  while(!cs&&t<5){ cs=buildCase((seed+t*131)>>>0,cfg,diff,label); t++; }
+  if(!cs) cs=buildCase(seed,DIFFS.easy,'easy',label);
+  if(!cs){ cs=fallbackCase(label); toast(tr('genFail')); }
+  startCase(cs,'campaign',idx);
+}
+
+/* ================= 12 · EVENTS ================= */
+function bindEvents(){
+  document.addEventListener('pointerdown',function(){ Sound.unlock(); if(S.music) Sound.startMusic(); },{once:true});
+  document.addEventListener('keydown',function(){ Sound.unlock(); },{once:true});
+  $('errClose').addEventListener('click',function(){ $('errorPanel').hidden=true; });
+
+  document.addEventListener('input',function(ev){
+    var t=ev.target;
+    if(t.id==='rngSfx'){ S.sv=parseInt(t.value,10)||0; Sound.setSfxVol(); persist(); }
+    else if(t.id==='rngMus'){ S.mv=parseInt(t.value,10)||0; Sound.setMusicVol(); persist(); }
+  });
+  document.addEventListener('change',function(ev){ if(ev.target.id==='rngSfx') Sound.sfx('click'); });
+
+  document.addEventListener('click',function(ev){
+    var t=ev.target,el;
+    el=closestEl(t,'[data-mk]');
+    if(el){ doMark(el.getAttribute('data-mk'),parseInt(el.getAttribute('data-i'),10)); return; }
+    el=closestEl(t,'[data-av]');
+    if(el){ S.avatar=el.getAttribute('data-av'); persist(); buildAvatarSeg(); Sound.sfx('click');
+      var me=findP(Net.myId); if(me&&Net.role==='off'){ me.emoji=S.avatar; } return; }
+    el=closestEl(t,'[data-tr]');
+    if(el){ var mode=el.getAttribute('data-tr'); $('paneBC').hidden=(mode!=='bc'); $('paneRTC').hidden=(mode!=='rtc');
+      var seg=el.parentElement.querySelectorAll('button'),i; for(i=0;i<seg.length;i++) seg[i].classList.toggle('on',seg[i]===el);
+      Sound.sfx('click'); return; }
+    el=closestEl(t,'[data-diff]');
+    if(el){ S.diff=el.getAttribute('data-diff'); persist(); renderMenu(); Sound.sfx('click'); return; }
+    el=closestEl(t,'[data-set]');
+    if(el){
+      var key=el.getAttribute('data-set'),val=el.getAttribute('data-val');
+      if(key==='lang'||key==='mode') S[key]=val; else S[key]=parseInt(val,10);
+      persist();
+      if(key==='music'){ if(S.music){ Sound.unlock(); Sound.startMusic(); } else Sound.stopMusic(); }
+      if((key==='players'||key==='mode')&&Net.role==='off'){ localPlayersSetup(); renderScorebar(); if(G.cs) renderCase(); }
+      applyLang(); Sound.sfx('click'); return;
+    }
+    el=closestEl(t,'.caseBtn[data-idx]');
+    if(el){ if(el.classList.contains('locked')){ toast(tr('locked')); return; }
+      Sound.sfx('click'); startCampaignCase(parseInt(el.getAttribute('data-idx'),10)); return; }
+    el=closestEl(t,'[data-act]');
+    if(!el) return;
+    var act=el.getAttribute('data-act');
+    Sound.sfx('click');
+    guard('action:'+act,function(){ runAction(act); });
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeModals(); return; }
+    var tag=(e.target&&e.target.tagName)||'';
+    if(e.key==='Enter'&&tag!=='BUTTON'&&tag!=='INPUT'&&tag!=='TEXTAREA'&&!document.querySelector('.modalWrap.show')&&isActive('game')) runAction('check');
+  });
+  window.addEventListener('beforeunload',function(){ closeNet(true); });
+}
+function runAction(act){
+  switch(act){
+    case 'campaign': buildCampaign(); show('campaign'); break;
+    case 'openCase': newOpenCase(); break;
+    case 'lobby': buildAvatarSeg(); renderLobbyPlayers(); updateMPButtons(); show('lobby'); break;
+    case 'rules': renderRules(); openModal('modal-rules'); break;
+    case 'settings': renderSettings(); openModal('modal-settings'); break;
+    case 'closeModal': closeModals(); break;
+    case 'wipe': S.progress=0; S.stars={}; S.solved=0; S.miss=0; S.best=null; S.score=0; persist(); buildCampaign(); renderMenu(); toast(tr('wiped')); break;
+    case 'back':
+      closeModals();
+      if(isActive('game')){
+        if(Net.role==='host'){ if(G.timer){ clearInterval(G.timer); G.timer=null; } G.phase='idle'; hostSnap(); show('lobby'); }
+        else if(Net.role==='guest'){ show('lobby'); }
+        else { if(G.timer){ clearInterval(G.timer); G.timer=null; } G.phase='idle'; show(G.mode==='campaign'?'campaign':'menu'); }
+      } else show('menu');
+      updateMPButtons(); renderMenu(); break;
+    case 'resetMarks': if(isGuest()) netSend({k:'reset'}); else hostResetMarks(); break;
+    case 'hint': requestHint(); break;
+    case 'nextHint': if(!S.bot){ toast(tr('botOff')); break; } if(isGuest()) netSend({k:'hint'}); else hostHint(actorId()); break;
+    case 'check': if(isGuest()) netSend({k:'check'}); else hostCheck(actorId()); break;
+    case 'reveal': closeModals(); if(!isGuest()&&G.phase==='play') finish(false,actorId()); break;
+    case 'pass':
+      if(Players.length>1){ G.turn=(G.turn+1)%Players.length; renderScorebar();
+        setText('gTurn',Players[G.turn].emoji+' '+Players[G.turn].name); toast('🎯 '+Players[G.turn].emoji+' '+Players[G.turn].name); Sound.sfx('flip'); }
+      break;
+    case 'toMenu': show('menu'); renderMenu(); break;
+    case 'replay':
+      if(isGuest()){ toast(tr('hostOnly')); break; }
+      if(G.cs){ var cs=G.cs; if(!cs.sol){ var r=analyze(cs.cast,cs.stmts,cs.K); cs.models=r.models; cs.sol=(r.byT[cs.T]||[null])[0]; } if(cs.sol) startCase(cs,G.mode,G.dIdx); }
+      break;
+    case 'next':
+      if(isGuest()){ toast(tr('waitHost')); break; }
+      if(G.mode==='campaign'){ var nx=G.dIdx+1; if(nx<DOSSIERS*CASES_PER&&nx<=S.progress) startCampaignCase(nx); else { buildCampaign(); show('campaign'); } }
+      else newOpenCase();
+      break;
+    case 'hostBC': startBC(true); break;
+    case 'joinBC': startBC(false); break;
+    case 'leaveRoom': leaveRoom(); show('menu'); renderMenu(); break;
+    case 'mpStart':
+      if(Net.role==='host') newOpenCase();
+      else if(Net.role==='guest'&&G.cs&&G.phase==='play'){ show('game'); renderCase(); }
+      else toast(tr('hostOnly'));
+      break;
+    case 'rtcHostMode': $('rtcHostPane').hidden=false; $('rtcGuestPane').hidden=true; updateMPButtons(); break;
+    case 'rtcGuestMode': $('rtcHostPane').hidden=true; $('rtcGuestPane').hidden=false; updateMPButtons(); break;
+    case 'rtcOffer': rtcMakeOffer(); break;
+    case 'rtcAccept': rtcAcceptAnswer(); break;
+    case 'rtcAnswer': rtcMakeAnswer(); break;
+    case 'copyOffer': copyField('outOffer'); break;
+    case 'copyAnswer': copyField('outAnswer'); break;
+  }
+}
+function copyField(id){
+  var el=$(id); if(!el||!el.value) return;
+  try{ el.select(); el.setSelectionRange(0,999999);
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).catch(function(){ try{ document.execCommand('copy'); }catch(e){} });
+    else document.execCommand('copy');
+  }catch(e){}
+  toast(tr('copied'));
+}
+
+/* ================= 13 · BOOT ================= */
+function selfTest(){
+  var cs=fallbackCase('TEST');
+  if(!cs||cs.sol.cm!==2) throw new Error('logic engine self-test failed');
+  if(typeof sentence(cs.stmts[0],cs.cast,0,'en')!=='string') throw new Error('renderer self-test failed');
+  var probe=buildCase(12345,DIFFS.easy,'easy','PROBE');
+  if(!probe) throw new Error('generator self-test failed');
+  var res=analyze(probe.cast,probe.stmts,probe.K),grp=res.byT[probe.T];
+  if(!grp||grp.length!==1) throw new Error('uniqueness self-test failed');
+}
+function boot(){
+  loadSave();
+  guard('self-test',selfTest);
+  localPlayersSetup();
+  guard('campaign',buildCampaign);
+  guard('avatars',buildAvatarSeg);
+  guard('events',bindEvents);
+  if($('inName')) $('inName').value=S.name||'';
+  if($('inRoom')) $('inRoom').value='FERN'+String(Math.floor(Math.random()*90)+10);
+  var bcBtn=document.querySelector('[data-tr="bc"]'); if(bcBtn) bcBtn.classList.add('on');
+  netStatus('OFFLINE','');
+  guard('i18n-init',applyLang);
+  renderMenu(); renderSettings(); renderScorebar(); updateMPButtons();
+  if(!Store.ok()) toast(tr('memOnly'));
+}
+try{
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ guard('boot',boot); });
+  else guard('boot',boot);
+}catch(err){ showError('bootstrap',err); }
+})();
+</script>
+</body>
+</html>
